@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useModals } from '../ModalProvider';
+import { searchVectorStore, generateAnswer, getIaConfig } from '../../lib/aiService';
 
 interface NavItem {
   name: string;
@@ -29,27 +30,29 @@ export const Layout: React.FC = () => {
     setInputVal('');
     setIsTyping(true);
 
-    try {
-      // Query the master list documents to search for matches
-      const { data: docs } = await supabase
-        .from('documentos_maestros')
-        .select(`
-          codigo_oficial,
-          titulo,
-          alcance,
-          proceso:procesos (nombre),
-          tipo_documental:tipos_documentales (nombre)
-        `);
+    const config = getIaConfig();
+    const hasApiKey = config.apiKey && !config.apiKey.includes('****') && config.apiKey.trim().length > 0;
 
-      setTimeout(() => {
-        setIsTyping(false);
+    // Helper function for the local fallback search
+    const runFallbackSearch = async () => {
+      try {
+        const { data: docs } = await supabase
+          .from('documentos_maestros')
+          .select(`
+            codigo_oficial,
+            titulo,
+            alcance,
+            proceso:procesos (nombre),
+            tipo_documental:tipos_documentales (nombre)
+          `);
+
         const lowerText = userText.toLowerCase();
-
-        // 1. Search in local documents
         const match = docs?.find(d => 
           d.titulo.toLowerCase().includes(lowerText) || 
           d.codigo_oficial?.toLowerCase().includes(lowerText)
         );
+
+        setIsTyping(false);
 
         if (match) {
           const procName = Array.isArray(match.proceso) 
@@ -62,21 +65,21 @@ export const Layout: React.FC = () => {
 
           setMessages(prev => [...prev, {
             sender: 'bot',
-            text: `Encontré un documento relacionado en el RAG:\n\n**${match.codigo_oficial} - ${match.titulo}**\n\n* **Proceso**: ${procName || 'General'}\n* **Tipo**: ${typeName || 'General'}\n* **Alcance**: ${match.alcance || 'No especificado'}\n\nEste documento se encuentra indexado en el RAG y vigente en el Listado Maestro.`
+            text: `Encontré un documento relacionado (Búsqueda local):\n\n**${match.codigo_oficial} - ${match.titulo}**\n\n* **Proceso**: ${procName || 'General'}\n* **Tipo**: ${typeName || 'General'}\n* **Alcance**: ${match.alcance || 'No especificado'}\n\n*(Nota: El Asesor está funcionando en modo local simplificado. Configure su API Key en Configuración Global > IA para habilitar el RAG vectorial inteligente)*`
           }]);
           return;
         }
 
-        // 2. Fallbacks for general quality questions
+        // General fallbacks
         if (lowerText.includes('iso') || lowerText.includes('9001')) {
           setMessages(prev => [...prev, {
             sender: 'bot',
-            text: 'La norma **ISO 9001:2015** exige que la organización mantenga "información documentada" (requisito 7.5). Nuestro sistema documental asegura esto mediante el Listado Maestro, el control de versiones y el registro inalterable de firmas.'
+            text: 'La norma **ISO 9001:2015** exige que la organización mantenga "información documentada" (requisito 7.5). Nuestro sistema documental asegura esto mediante el Listado Maestro, el control de versiones y el registro inalterable de firmas.\n\n*(Nota: Configure su API Key en Configuración Global > IA para habilitar RAG semántico)*'
           }]);
         } else if (lowerText.includes('bper') || lowerText.includes('radiofarmacia')) {
           setMessages(prev => [...prev, {
             sender: 'bot',
-            text: 'Las directrices **BPER** (Buenas Prácticas de Elaboración de Radiofármacos) exigen el registro y control riguroso de parámetros críticos. En el Módulo 11 (Radiofarmacia) puedes verificar y registrar las especificaciones de cada lote.'
+            text: 'Las directrices **BPER** (Buenas Prácticas de Elaboración de Radiofármacos) exigen el registro y control riguroso de parámetros críticos. En el Módulo 11 (Radiofarmacia) puedes verificar y registrar las especificaciones de cada lote.\n\n*(Nota: Configure su API Key en Configuración Global > IA para habilitar RAG semántico)*'
           }]);
         } else if (lowerText.includes('crear') || lowerText.includes('nuevo')) {
           setMessages(prev => [...prev, {
@@ -86,13 +89,40 @@ export const Layout: React.FC = () => {
         } else {
           setMessages(prev => [...prev, {
             sender: 'bot',
-            text: `No encontré coincidencias exactas para "${userText}" en los documentos de calidad del RAG. ¿Te gustaría consultar el Listado Maestro o refinar tu búsqueda?`
+            text: `No encontré coincidencias para "${userText}" en los documentos de calidad. ¿Te gustaría consultar el Listado Maestro o refinar tu búsqueda?\n\n*(Nota: Para obtener respuestas inteligentes y razonadas de la IA, configure su API Key en Configuración Global > IA)*`
           }]);
         }
-      }, 800);
-    } catch (err) {
+      } catch (err) {
+        setIsTyping(false);
+        setMessages(prev => [...prev, { sender: 'bot', text: 'Lo siento, ocurrió un error al consultar el sistema local.' }]);
+      }
+    };
+
+    if (!hasApiKey) {
+      // No API Key, run fallback search immediately
+      setTimeout(runFallbackSearch, 800);
+      return;
+    }
+
+    try {
+      // 1. Search vector database
+      const matchedSections = await searchVectorStore(userText, config, 3, 0.2);
+
+      // 2. Build context
+      let context = 'No se encontraron documentos exactos relacionados.';
+      if (matchedSections.length > 0) {
+        context = matchedSections.map(s => s.content).join('\n---\n');
+      }
+
+      // 3. Generate answer from LLM
+      const answer = await generateAnswer(config.promptChatbox, context, userText, config);
+      
       setIsTyping(false);
-      setMessages(prev => [...prev, { sender: 'bot', text: 'Lo siento, ocurrió un error al consultar el RAG.' }]);
+      setMessages(prev => [...prev, { sender: 'bot', text: answer }]);
+    } catch (err: any) {
+      console.warn('RAG search failed, falling back to local search:', err);
+      // Fallback in case of API errors
+      runFallbackSearch();
     }
   };
 

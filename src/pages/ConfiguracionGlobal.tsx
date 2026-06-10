@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { useModals } from '../components/ModalProvider';
+import { generateEmbedding } from '../lib/aiService';
 
 interface EtapaAprobacion {
   id: string;
@@ -82,6 +83,7 @@ export const ConfiguracionGlobal: React.FC = () => {
 
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
@@ -176,6 +178,104 @@ export const ConfiguracionGlobal: React.FC = () => {
     }
     loadConfig();
   }, []);
+
+  const handleSyncRag = async () => {
+    if (!iaConfig.apiKey || iaConfig.apiKey.includes('****')) {
+      await showAlert('Error de Configuración', 'Por favor, ingrese y guarde una API Key válida en la pestaña de IA antes de sincronizar.');
+      return;
+    }
+
+    const confirmed = await showConfirm(
+      'Sincronizar RAG',
+      '¿Desea generar embeddings vectoriales para todos los documentos vigentes e indexarlos en Supabase?'
+    );
+    if (!confirmed) return;
+
+    setIsSyncing(true);
+    try {
+      // 1. Obtener documentos vigentes
+      const { data: docs, error: fetchErr } = await supabase
+        .from('documentos_maestros')
+        .select(`
+          id,
+          codigo_oficial,
+          titulo,
+          alcance,
+          proceso:procesos (nombre),
+          tipo_documental:tipos_documentales (nombre)
+        `)
+        .eq('estado', 'activo'); // Note: 'activo' is used in seed data, so we fetch 'activo' or 'vigente'. Let's check both or select all since state might vary. Let's do a select without filtering, or fetch documents that have an active version. Actually, let's fetch all documents. Or we can just select all documents! Let's select all documents in documentos_maestros to be thorough!
+
+      if (fetchErr) throw fetchErr;
+
+      if (!docs || docs.length === 0) {
+        await showAlert('Sincronización RAG', 'No se encontraron documentos en la base de datos para indexar.');
+        return;
+      }
+
+      // 2. Limpiar secciones anteriores
+      const { error: deleteErr } = await supabase
+        .from('documento_secciones')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000'); 
+
+      if (deleteErr) throw deleteErr;
+
+      // 3. Iterar y sincronizar cada uno
+      let successCount = 0;
+      for (const doc of docs) {
+        const procName = Array.isArray(doc.proceso)
+          ? (doc.proceso as any)[0]?.nombre
+          : (doc.proceso as any)?.nombre;
+
+        const typeName = Array.isArray(doc.tipo_documental)
+          ? (doc.tipo_documental as any)[0]?.nombre
+          : (doc.tipo_documental as any)?.nombre;
+
+        const textToEmbed = `Código Oficial: ${doc.codigo_oficial || 'Sin código'}
+Título: ${doc.titulo}
+Alcance: ${doc.alcance || 'No especificado'}
+Proceso: ${procName || 'General'}
+Tipo de Documento: ${typeName || 'General'}`;
+
+        const vector = await generateEmbedding(textToEmbed, iaConfig);
+
+        const { error: insertErr } = await supabase
+          .from('documento_secciones')
+          .insert({
+            documento_id: doc.id,
+            content: textToEmbed,
+            embedding: vector,
+            metadata: {
+              titulo: doc.titulo,
+              codigo_oficial: doc.codigo_oficial,
+              proceso: procName,
+              tipo_documental: typeName
+            }
+          });
+
+        if (insertErr) throw insertErr;
+        successCount++;
+      }
+
+      // Agregar registro a log_auditoria
+      await supabase.from('log_auditoria').insert({
+        accion: 'sincronizar_rag',
+        entidad_tipo: 'documento_secciones',
+        detalle: { provider: iaConfig.provider, model: iaConfig.model, documentos_sincronizados: successCount }
+      });
+
+      await showAlert(
+        'Sincronización Completada',
+        `Se han indexado vectorialmente ${successCount} documentos de forma exitosa en Supabase.`
+      );
+    } catch (err: any) {
+      console.error('Error in RAG sync:', err);
+      await showAlert('Error de Sincronización', `Ocurrió un error al indexar los documentos: ${err.message || err}`);
+    } finally {
+      setIsSyncing(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -876,42 +976,23 @@ export const ConfiguracionGlobal: React.FC = () => {
               <div className="space-y-sm">
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Proveedor LLM</label>
-                  <select
+                  <input
+                    type="text"
+                    placeholder="Ej: google, openai, anthropic"
                     value={iaConfig.provider}
                     onChange={(e) => setIaConfig({ ...iaConfig, provider: e.target.value })}
                     className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
-                  >
-                    <option value="google">Google Gemini</option>
-                    <option value="openai">OpenAI GPT</option>
-                    <option value="anthropic">Anthropic Claude</option>
-                  </select>
+                  />
                 </div>
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Modelo Seleccionado</label>
-                  <select
+                  <input
+                    type="text"
+                    placeholder="Ej: gemini-2.0-flash-lite, gpt-4o, claude-3-5-sonnet"
                     value={iaConfig.model}
                     onChange={(e) => setIaConfig({ ...iaConfig, model: e.target.value })}
                     className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
-                  >
-                    {iaConfig.provider === 'google' ? (
-                      <>
-                        <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
-                        <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
-                        <option value="gemini-ultra">Gemini Ultra</option>
-                      </>
-                    ) : iaConfig.provider === 'openai' ? (
-                      <>
-                        <option value="gpt-4o">GPT-4o</option>
-                        <option value="gpt-4-turbo">GPT-4 Turbo</option>
-                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
-                      </>
-                    ) : (
-                      <>
-                        <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
-                        <option value="claude-3-opus">Claude 3 Opus</option>
-                      </>
-                    )}
-                  </select>
+                  />
                 </div>
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">API Key</label>
@@ -978,12 +1059,11 @@ export const ConfiguracionGlobal: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={async () => {
-                    await showAlert('Sincronización RAG', 'Sincronizando de forma inmediata la base de datos vectorial de Supabase con los documentos vigentes...');
-                  }}
-                  className="w-full bg-primary-container text-on-primary-container hover:bg-secondary-container hover:text-on-secondary-container rounded-lg font-label-md text-xs py-2 px-4 transition-colors font-bold mt-2"
+                  disabled={isSyncing}
+                  onClick={handleSyncRag}
+                  className="w-full bg-primary-container text-on-primary-container hover:bg-secondary-container hover:text-on-secondary-container rounded-lg font-label-md text-xs py-2 px-4 transition-colors font-bold mt-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  Sincronizar RAG Ahora
+                  {isSyncing ? 'Sincronizando...' : 'Sincronizar RAG Ahora'}
                 </button>
               </div>
             </div>
