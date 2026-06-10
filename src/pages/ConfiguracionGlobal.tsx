@@ -91,6 +91,10 @@ export const ConfiguracionGlobal: React.FC = () => {
     return localStorage.getItem('gestor_documental_logo_nombre') || '';
   });
   const logoInputRef = useRef<HTMLInputElement>(null);
+  const [plantillaNombre, setPlantillaNombre] = useState<string>(() => {
+    return localStorage.getItem('gestor_documental_plantilla_html_nombre') || '';
+  });
+  const plantillaInputRef = useRef<HTMLInputElement>(null);
   const [editLlmConfig, setEditLlmConfig] = useState(false);
   const [editRagConfig, setEditRagConfig] = useState(false);
   const [editPromptConfig, setEditPromptConfig] = useState(false);
@@ -870,6 +874,87 @@ Tipo de Documento: ${typeName || 'General'}`;
                   </tbody>
                 </table>
               </div>
+            </div>
+
+            {/* Plantilla de Impresión Oficial */}
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div className="p-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                  <div>
+                    <h3 className="font-label-md text-label-md text-on-background text-sm font-semibold">Plantilla Oficial de Impresión (ISO 9001)</h3>
+                    <p className="text-[10px] text-on-surface-variant mt-0.5">Formato HTML para solicitudes y actas en todo el aplicativo.</p>
+                  </div>
+                  <span className="material-symbols-outlined text-primary text-[20px]">print</span>
+                </div>
+                <div className="p-md space-y-md">
+                  <p className="text-xs text-on-surface-variant">
+                    Cargue una plantilla personalizada en formato <strong>.html</strong> para generar los formatos CID-FT-MC-09 autocompletados con los datos del sistema.
+                  </p>
+                  
+                  <div 
+                    onClick={() => plantillaInputRef.current?.click()}
+                    className="border-2 border-dashed border-outline-variant/60 rounded-xl bg-surface hover:bg-surface-container hover:border-primary/50 transition-all duration-200 flex flex-col items-center justify-center p-lg text-center cursor-pointer min-h-[140px]"
+                  >
+                    <input 
+                      type="file"
+                      ref={plantillaInputRef}
+                      accept=".html"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onload = (event) => {
+                            const text = event.target?.result as string;
+                            if (text) {
+                              localStorage.setItem('gestor_documental_plantilla_html', text);
+                              localStorage.setItem('gestor_documental_plantilla_html_nombre', file.name);
+                              setPlantillaNombre(file.name);
+                              showAlert('Plantilla Cargada', `Se cargó la plantilla "${file.name}" de forma exitosa en el sistema.`);
+                            }
+                          };
+                          reader.readAsText(file);
+                        }
+                      }}
+                    />
+                    <span className="material-symbols-outlined text-[36px] text-primary mb-2">
+                      {plantillaNombre ? 'check_circle' : 'html'}
+                    </span>
+                    {plantillaNombre ? (
+                      <div>
+                        <p className="font-body-sm text-emerald-600 text-xs font-semibold">Plantilla activa: {plantillaNombre}</p>
+                        <p className="font-body-sm text-on-surface-variant text-[11px] mt-1">Haga clic aquí para cambiar la plantilla</p>
+                      </div>
+                    ) : (
+                      <>
+                        <p className="font-body-sm text-body-sm text-on-surface-variant text-xs font-medium">Arrastre el archivo .html aquí o explore</p>
+                        <p className="font-code-sm text-code-sm text-outline mt-1 text-[10px]">Debe contener las clases de maquetación oficial</p>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {plantillaNombre && (
+                <div className="p-md border-t border-outline-variant/50 bg-surface-container-low flex justify-between items-center">
+                  <span className="text-[10px] text-on-surface-variant font-medium">Personalización activa</span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const confirmed = await showConfirm('Restaurar Defecto', '¿Está seguro de que desea eliminar la plantilla personalizada y restaurar la plantilla predeterminada del sistema?');
+                      if (confirmed) {
+                        localStorage.removeItem('gestor_documental_plantilla_html');
+                        localStorage.removeItem('gestor_documental_plantilla_html_nombre');
+                        setPlantillaNombre('');
+                        showAlert('Plantilla Restaurada', 'Se ha restablecido la plantilla predeterminada del sistema.');
+                      }
+                    }}
+                    className="text-xs text-error hover:bg-error-container/10 px-2 py-1.5 rounded transition-colors font-medium cursor-pointer"
+                  >
+                    Restaurar por defecto
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

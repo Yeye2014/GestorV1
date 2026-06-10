@@ -80,7 +80,8 @@ export function printSolicitudDocumental(data: SolicitudPrintData) {
     return;
   }
 
-  let html = plantillaHtml;
+  const storedTemplate = localStorage.getItem('gestor_documental_plantilla_html');
+  let html = storedTemplate || plantillaHtml;
 
   // Normalize request type to avoid accent/case mismatch
   const tipo = String(data.tipoSolicitud || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
