@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import { useModals } from '../components/ModalProvider';
 import { generateEmbedding } from '../lib/aiService';
@@ -87,6 +87,10 @@ export const ConfiguracionGlobal: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
+  const [logoNombre, setLogoNombre] = useState<string>(() => {
+    return localStorage.getItem('gestor_documental_logo_nombre') || '';
+  });
+  const logoInputRef = useRef<HTMLInputElement>(null);
   const [editLlmConfig, setEditLlmConfig] = useState(false);
   const [editRagConfig, setEditRagConfig] = useState(false);
   const [editPromptConfig, setEditPromptConfig] = useState(false);
@@ -464,10 +468,38 @@ Tipo de Documento: ${typeName || 'General'}`;
                 </div>
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Logo Institucional</label>
-                  <div className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container transition-colors cursor-pointer flex flex-col items-center justify-center">
-                    <span className="material-symbols-outlined text-4xl text-outline mb-2">cloud_upload</span>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant text-xs">Arrastre el archivo aquí o <span className="text-primary font-medium">explore</span></p>
-                    <p className="font-code-sm text-code-sm text-outline mt-1 text-[10px]">PNG, JPG hasta 2MB</p>
+                  <div 
+                    onClick={() => logoInputRef.current?.click()}
+                    className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container transition-colors cursor-pointer flex flex-col items-center justify-center min-h-[120px]"
+                  >
+                    <input 
+                      type="file"
+                      ref={logoInputRef}
+                      className="hidden"
+                      accept="image/*"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files.length > 0) {
+                          const name = e.target.files[0].name;
+                          setLogoNombre(name);
+                          localStorage.setItem('gestor_documental_logo_nombre', name);
+                          showAlert('Logo Cargado', `Se ha seleccionado el logo: ${name}`);
+                        }
+                      }}
+                    />
+                    <span className="material-symbols-outlined text-4xl text-outline mb-2">
+                      {logoNombre ? 'image' : 'cloud_upload'}
+                    </span>
+                    {logoNombre ? (
+                      <div>
+                        <p className="font-body-sm text-emerald-600 text-xs font-semibold">Logo cargado: {logoNombre}</p>
+                        <p className="font-body-sm text-on-surface-variant text-[11px] mt-1">Haga clic para cambiar el logo</p>
+                      </div>
+                    ) : (
+                      <>
+                        <p className="font-body-sm text-body-sm text-on-surface-variant text-xs">Arrastre el archivo aquí o <span className="text-primary font-medium">explore</span></p>
+                        <p className="font-code-sm text-code-sm text-outline mt-1 text-[10px]">PNG, JPG hasta 2MB</p>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -554,9 +586,15 @@ Tipo de Documento: ${typeName || 'General'}`;
               {/* Mockup A4 Header */}
               <div className="bg-white w-[700px] h-28 border border-outline-variant shadow-sm flex items-center p-sm shrink-0">
                 <div className="w-1/4 pr-4 border-r border-outline-variant flex justify-center items-center h-full">
-                  <div className="w-20 h-10 bg-surface-container rounded border border-outline flex items-center justify-center text-outline text-[10px] font-mono">
-                    {config.nombreIps.substring(0, 8).toUpperCase()}
-                  </div>
+                  {logoNombre ? (
+                    <div className="text-[10px] text-primary font-bold text-center border border-primary/20 px-2 py-1 bg-primary/5 rounded max-w-full truncate" title={logoNombre}>
+                      LOGO: {logoNombre}
+                    </div>
+                  ) : (
+                    <div className="w-20 h-10 bg-surface-container rounded border border-outline flex items-center justify-center text-outline text-[10px] font-mono">
+                      {config.nombreIps.substring(0, 8).toUpperCase()}
+                    </div>
+                  )}
                 </div>
                 <div className="w-1/2 px-4 flex flex-col justify-center items-center text-center">
                   <div className="h-4 bg-surface-container-high rounded w-3/4 mb-2"></div>

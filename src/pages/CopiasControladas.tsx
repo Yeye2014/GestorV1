@@ -218,14 +218,14 @@ export const CopiasControladas: React.FC = () => {
             className="px-md py-2 bg-surface text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors shadow-sm flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-[18px]">receipt_long</span>
-            Solicitar copia
+            Solicitar copia digital
           </button>
           <button 
             onClick={() => setShowEntregarModal(true)}
             className="px-md py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant hover:shadow-md transition-all flex items-center gap-2 shadow-sm"
           >
             <span className="material-symbols-outlined text-[18px]">send</span>
-            Entregar copia
+            Entrega de copia física
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import { useModals } from '../components/ModalProvider';
 
@@ -29,6 +29,8 @@ export const Registros: React.FC = () => {
   
   // Forms state
   const [addForm, setAddForm] = useState({ tipo: '', proceso: 'Farmacia', responsable: '', ubicacion: 'Digital', isDigital: true, retencion: '5 años' });
+  const [registroArchivoNombre, setRegistroArchivoNombre] = useState<string>('');
+  const registroFileInputRef = useRef<HTMLInputElement>(null);
   const [exportProcessList, setExportProcessList] = useState<{ [key: string]: boolean }>({ Farmacia: true, Laboratorio: true, Calidad: true });
 
   const mockRegistros: RegistroRow[] = [
@@ -160,6 +162,7 @@ export const Registros: React.FC = () => {
     setShowAddModal(false);
     showToastMsg('Nuevo registro de calidad / evidencia cargado correctamente.', 'success');
     setAddForm({ tipo: '', proceso: 'Farmacia', responsable: '', ubicacion: 'Digital', isDigital: true, retencion: '5 años' });
+    setRegistroArchivoNombre('');
   };
 
   const handleExportSubmit = async (e: React.FormEvent) => {
@@ -454,9 +457,33 @@ export const Registros: React.FC = () => {
               </div>
               <div>
                 <label className="block font-label-md text-label-md text-on-surface-variant mb-1">Cargar Archivo de Evidencia (PDF/Imagen)</label>
-                <div className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container-low transition-all cursor-pointer">
-                  <span className="material-symbols-outlined text-outline text-[32px] block mb-xs">cloud_upload</span>
-                  <span className="text-xs text-on-surface-variant">Suelte el archivo aquí o haga clic para buscar</span>
+                <div 
+                  onClick={() => registroFileInputRef.current?.click()}
+                  className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container-low transition-all cursor-pointer flex flex-col items-center justify-center min-h-[100px]"
+                >
+                  <input 
+                    type="file"
+                    ref={registroFileInputRef}
+                    className="hidden"
+                    accept="image/*,application/pdf"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files.length > 0) {
+                        const name = e.target.files[0].name;
+                        setRegistroArchivoNombre(name);
+                      }
+                    }}
+                  />
+                  <span className="material-symbols-outlined text-outline text-[32px] block mb-xs">
+                    {registroArchivoNombre ? 'check_circle' : 'cloud_upload'}
+                  </span>
+                  {registroArchivoNombre ? (
+                    <div>
+                      <span className="text-xs text-emerald-600 font-semibold block">Archivo seleccionado:</span>
+                      <span className="text-xs text-on-surface font-medium block mt-0.5">{registroArchivoNombre}</span>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-on-surface-variant">Suelte el archivo aquí o haga clic para buscar</span>
+                  )}
                 </div>
               </div>
               <div className="flex items-center justify-end gap-sm pt-sm border-t border-outline-variant">

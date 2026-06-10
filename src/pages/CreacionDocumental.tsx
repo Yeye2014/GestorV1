@@ -416,10 +416,10 @@ export const CreacionDocumental: React.FC = () => {
             <span className="material-symbols-outlined text-primary">upload_file</span>
             <h3 className="font-headline-md text-[18px] font-semibold text-on-surface">Carga de Borrador</h3>
           </div>
-          <div className="p-lg">
+          <div className="p-lg flex flex-col gap-md">
             <div 
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-outline-variant/50 rounded-xl bg-surface hover:bg-surface-container hover:border-primary/50 transition-all duration-200 flex flex-col items-center justify-center py-xl px-md text-center cursor-pointer min-h-[200px]"
+              className="border-2 border-dashed border-outline-variant/50 rounded-xl bg-surface hover:bg-surface-container hover:border-primary/50 transition-all duration-200 flex flex-col items-center justify-center py-lg px-md text-center cursor-pointer min-h-[140px]"
             >
               <input 
                 type="file"
@@ -427,25 +427,25 @@ export const CreacionDocumental: React.FC = () => {
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <span className="material-symbols-outlined text-[32px] text-primary mb-md">cloud_upload</span>
-              <h4 className="font-headline-md text-[18px] text-on-surface mb-2">Simula la carga del archivo borrador</h4>
-              
-              {archivoNombre ? (
-                <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center gap-2 text-emerald-800 font-medium text-xs mb-md">
+              <span className="material-symbols-outlined text-[32px] text-primary mb-2">cloud_upload</span>
+              <h4 className="font-headline-md text-sm text-on-surface mb-1 font-semibold">Seleccionar archivo borrador</h4>
+              <p className="font-body-sm text-xs text-on-surface-variant max-w-md">Haga clic aquí para examinar archivos</p>
+            </div>
+
+            <div className="flex flex-col gap-xs max-w-md">
+              <label className="font-label-md text-xs font-semibold text-on-surface">Nombre del archivo cargado / borrador</label>
+              {archivoNombre && (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center gap-2 text-emerald-800 font-medium text-xs mb-1">
                   <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                  <span>Archivo cargado: <strong>{archivoNombre}</strong></span>
+                  <span>Archivo: <strong>{archivoNombre}</strong></span>
                 </div>
-              ) : (
-                <p className="font-body-sm text-body-sm text-on-surface-variant max-w-md mb-md">Haga clic para seleccionar un archivo o escriba el nombre del archivo ficticio:</p>
               )}
-              
               <input
                 type="text"
                 value={archivoNombre}
                 onChange={(e) => setArchivoNombre(e.target.value)}
-                onClick={(e) => e.stopPropagation()}
                 placeholder="Ej: borrador_procedimiento.docx"
-                className="max-w-xs rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary py-2 px-3 h-[42px] shadow-sm font-sans"
+                className="w-full rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary py-2 px-3 h-[42px] shadow-sm font-sans"
               />
             </div>
           </div>

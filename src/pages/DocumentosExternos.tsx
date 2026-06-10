@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import { useModals } from '../components/ModalProvider';
 
@@ -69,6 +69,7 @@ export const DocumentosExternos: React.FC<{ isTab?: boolean }> = ({ isTab = fals
     tipo: 'Resolución'
   });
   const [anexoForm, setAnexoForm] = useState({ documentoId: '', nombreAnexo: '', archivoNombre: '' });
+  const anexoFileInputRef = useRef<HTMLInputElement>(null);
   const [updateForm, setUpdateForm] = useState({ version: '', fecha: '' });
   const [scheduleForm, setScheduleForm] = useState({ fechaAlerta: '', responsable: '' });
 
@@ -739,9 +740,36 @@ export const DocumentosExternos: React.FC<{ isTab?: boolean }> = ({ isTab = fals
               </div>
               <div>
                 <label className="block font-label-md text-label-md text-on-surface-variant mb-1">Cargar Archivo</label>
-                <div className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container-low transition-all cursor-pointer">
-                  <span className="material-symbols-outlined text-outline text-[32px] block mb-xs">cloud_upload</span>
-                  <span className="text-xs text-on-surface-variant">Suelte el archivo aquí o haga clic para buscar</span>
+                <div 
+                  onClick={() => anexoFileInputRef.current?.click()}
+                  className="border-2 border-dashed border-outline-variant rounded-lg p-md text-center hover:bg-surface-container-low transition-all cursor-pointer flex flex-col items-center justify-center min-h-[100px]"
+                >
+                  <input 
+                    type="file"
+                    ref={anexoFileInputRef}
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files.length > 0) {
+                        const name = e.target.files[0].name;
+                        setAnexoForm({
+                          ...anexoForm,
+                          nombreAnexo: anexoForm.nombreAnexo || name,
+                          archivoNombre: name
+                        });
+                      }
+                    }}
+                  />
+                  <span className="material-symbols-outlined text-outline text-[32px] block mb-xs">
+                    {anexoForm.archivoNombre ? 'check_circle' : 'cloud_upload'}
+                  </span>
+                  {anexoForm.archivoNombre ? (
+                    <div>
+                      <span className="text-xs text-emerald-600 font-semibold block">Archivo seleccionado:</span>
+                      <span className="text-xs text-on-surface font-medium block mt-0.5">{anexoForm.archivoNombre}</span>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-on-surface-variant">Suelte el archivo aquí o haga clic para buscar</span>
+                  )}
                 </div>
               </div>
               <div className="flex items-center justify-end gap-sm pt-sm border-t border-outline-variant">
