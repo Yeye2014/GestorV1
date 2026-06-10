@@ -87,6 +87,9 @@ export const ConfiguracionGlobal: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
+  const [editLlmConfig, setEditLlmConfig] = useState(false);
+  const [editRagConfig, setEditRagConfig] = useState(false);
+  const [editPromptConfig, setEditPromptConfig] = useState(false);
 
   // Seed processes and prefixes lists
   const [procesos, setProcesos] = useState([
@@ -969,29 +972,43 @@ Tipo de Documento: ${typeName || 'General'}`;
             
             {/* Box 1: Conexión API (LLM selection) */}
             <div className="lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg flex flex-col gap-md">
-              <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold border-b border-outline-variant pb-xs flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[20px]">api</span>
-                Conexión API LLM
-              </h3>
+              <div className="border-b border-outline-variant pb-xs flex justify-between items-center">
+                <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[20px]">api</span>
+                  Conexión API LLM
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditLlmConfig(!editLlmConfig)}
+                  className="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1 rounded hover:bg-surface-container-high cursor-pointer"
+                  title={editLlmConfig ? "Bloquear campos" : "Habilitar edición"}
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    {editLlmConfig ? 'lock' : 'edit'}
+                  </span>
+                </button>
+              </div>
               <div className="space-y-sm">
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Proveedor LLM</label>
                   <input
                     type="text"
+                    disabled={!editLlmConfig}
                     placeholder="Ej: google, openai, anthropic"
                     value={iaConfig.provider}
                     onChange={(e) => setIaConfig({ ...iaConfig, provider: e.target.value })}
-                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
+                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Modelo Seleccionado</label>
                   <input
                     type="text"
+                    disabled={!editLlmConfig}
                     placeholder="Ej: gemini-2.0-flash-lite, gpt-4o, claude-3-5-sonnet"
                     value={iaConfig.model}
                     onChange={(e) => setIaConfig({ ...iaConfig, model: e.target.value })}
-                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
+                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
@@ -999,14 +1016,16 @@ Tipo de Documento: ${typeName || 'General'}`;
                   <div className="relative">
                     <input
                       type={showApiKey ? 'text' : 'password'}
+                      disabled={!editLlmConfig}
                       value={iaConfig.apiKey}
                       onChange={(e) => setIaConfig({ ...iaConfig, apiKey: e.target.value })}
-                      className="w-full bg-surface border border-outline-variant rounded-md pl-sm pr-10 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] font-mono"
+                      className="w-full bg-surface border border-outline-variant rounded-md pl-sm pr-10 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] font-mono disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                     />
                     <button
                       type="button"
+                      disabled={!editLlmConfig}
                       onClick={() => setShowApiKey(!showApiKey)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant flex items-center hover:text-primary"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant flex items-center hover:text-primary disabled:opacity-50"
                     >
                       <span className="material-symbols-outlined text-[20px]">
                         {showApiKey ? 'visibility_off' : 'visibility'}
@@ -1019,28 +1038,42 @@ Tipo de Documento: ${typeName || 'General'}`;
 
             {/* Box 2: Configuración RAG Vectorial */}
             <div className="lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg flex flex-col gap-md">
-              <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold border-b border-outline-variant pb-xs flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[20px]">database</span>
-                Configuración del Motor RAG
-              </h3>
+              <div className="border-b border-outline-variant pb-xs flex justify-between items-center">
+                <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[20px]">database</span>
+                  Configuración del Motor RAG
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditRagConfig(!editRagConfig)}
+                  className="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1 rounded hover:bg-surface-container-high cursor-pointer"
+                  title={editRagConfig ? "Bloquear campos" : "Habilitar edición"}
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    {editRagConfig ? 'lock' : 'edit'}
+                  </span>
+                </button>
+              </div>
               <div className="space-y-sm">
                 <div className="grid grid-cols-2 gap-sm">
                   <div>
                     <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Tamaño de Fragmento</label>
                     <input
                       type="number"
+                      disabled={!editRagConfig}
                       value={iaConfig.chunkSize}
                       onChange={(e) => setIaConfig({ ...iaConfig, chunkSize: parseInt(e.target.value) || 500 })}
-                      className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
+                      className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                     />
                   </div>
                   <div>
                     <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Superposición (Overlap)</label>
                     <input
                       type="number"
+                      disabled={!editRagConfig}
                       value={iaConfig.overlap}
                       onChange={(e) => setIaConfig({ ...iaConfig, overlap: parseInt(e.target.value) || 50 })}
-                      className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
+                      className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                     />
                   </div>
                 </div>
@@ -1048,8 +1081,9 @@ Tipo de Documento: ${typeName || 'General'}`;
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Frecuencia de Sincronización Vectorial</label>
                   <select
                     value={iaConfig.syncFrequency}
+                    disabled={!editRagConfig}
                     onChange={(e) => setIaConfig({ ...iaConfig, syncFrequency: e.target.value })}
-                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px]"
+                    className="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none h-[40px] disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                   >
                     <option value="aprobacion">Al Aprobar Documento (Tiempo Real)</option>
                     <option value="diario">Diaria (Medianoche)</option>
@@ -1070,27 +1104,41 @@ Tipo de Documento: ${typeName || 'General'}`;
 
             {/* Box 3: Personalización de Prompts de Sistema */}
             <div className="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg flex flex-col gap-md">
-              <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold border-b border-outline-variant pb-xs flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[20px]">psychology_alt</span>
-                Prompts del Sistema
-              </h3>
+              <div className="border-b border-outline-variant pb-xs flex justify-between items-center">
+                <h3 className="font-headline-md text-headline-md text-on-background text-base font-semibold flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[20px]">psychology_alt</span>
+                  Prompts del Sistema
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setEditPromptConfig(!editPromptConfig)}
+                  className="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1 rounded hover:bg-surface-container-high cursor-pointer"
+                  title={editPromptConfig ? "Bloquear campos" : "Habilitar edición"}
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    {editPromptConfig ? 'lock' : 'edit'}
+                  </span>
+                </button>
+              </div>
               <div className="space-y-md">
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Asesor RAG Chatbox (Límites clínicos e ISO 9001)</label>
                   <textarea
                     rows={4}
+                    disabled={!editPromptConfig}
                     value={iaConfig.promptChatbox}
                     onChange={(e) => setIaConfig({ ...iaConfig, promptChatbox: e.target.value })}
-                    className="w-full bg-surface border border-outline-variant rounded-md p-sm text-xs focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y leading-5 font-mono"
+                    className="w-full bg-surface border border-outline-variant rounded-md p-sm text-xs focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y leading-5 font-mono disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
                   <label className="block font-label-md text-label-md text-on-surface text-xs font-semibold mb-xs">Evaluación Estructural de Borradores (Criterios de Rechazo)</label>
                   <textarea
                     rows={4}
+                    disabled={!editPromptConfig}
                     value={iaConfig.promptEvaluacion}
                     onChange={(e) => setIaConfig({ ...iaConfig, promptEvaluacion: e.target.value })}
-                    className="w-full bg-surface border border-outline-variant rounded-md p-sm text-xs focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y leading-5 font-mono"
+                    className="w-full bg-surface border border-outline-variant rounded-md p-sm text-xs focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y leading-5 font-mono disabled:bg-surface-container-low/50 disabled:text-on-surface-variant/60 disabled:cursor-not-allowed"
                   />
                 </div>
               </div>
