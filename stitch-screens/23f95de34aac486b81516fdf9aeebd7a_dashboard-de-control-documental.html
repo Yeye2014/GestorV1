@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestor Documental IPS - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {secondary: "#516072", "surface-variant": "#e1e2e4", "secondary-fixed": "#d5e4fa", outline: "#737685", "on-error": "#ffffff", "surface-dim": "#d9dadc", "on-secondary-container": "#556477", surface: "#f8f9fb", "inverse-on-surface": "#f0f1f3", "tertiary-fixed": "#adecff", "inverse-primary": "#b2c5ff", "on-primary-fixed": "#001848", "tertiary-fixed-dim": "#5dd6f3", tertiary: "#004b58", "on-tertiary-fixed-variant": "#004e5d", "on-surface": "#191c1e", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#39485a", "primary-fixed": "#dae2ff", "on-tertiary-fixed": "#001f26", "on-primary-container": "#c4d2ff", "surface-tint": "#0c56d0", "surface-container-high": "#e7e8ea", "inverse-surface": "#2e3132", "surface-container-highest": "#e1e2e4", "surface-bright": "#f8f9fb", "on-primary": "#ffffff", error: "#ba1a1a", "on-primary-fixed-variant": "#0040a2", "on-surface-variant": "#434654", "on-secondary": "#ffffff", "surface-container": "#edeef0", "primary-fixed-dim": "#b2c5ff", "primary-container": "#0052cc", "surface-container-low": "#f2f4f6", "tertiary-container": "#006476", "error-container": "#ffdad6", "secondary-container": "#d2e1f7", "secondary-fixed-dim": "#b9c8de", background: "#f8f9fb", "on-secondary-fixed": "#0d1c2d", "outline-variant": "#c3c6d6", primary: "#003d9b", "on-error-container": "#93000a", "on-tertiary-container": "#70e2ff", "on-background": "#191c1e"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xxl: "48px", "sidebar-width": "260px", lg: "24px", sm: "12px", md: "16px", base: "8px", "container-max": "1440px", xl: "32px", xs: "4px"}, fontFamily: {"body-md": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], "code-sm": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "code-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden antialiased">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-width bg-primary dark:bg-on-primary-fixed shadow-sm flex flex-col py-md px-sm overflow-y-auto z-50">
+<div class="mb-xl px-md flex items-center justify-center">
+<img alt="SaludIPS Logo" class="h-[50px] w-[200px] object-contain" src="data:image/png;base64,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"/>
+</div>
+<div class="flex-grow">
+<ul class="flex flex-col gap-xs">
+<!-- Active Tab -->
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg bg-tertiary text-tertiary-fixed-dim font-bold border-l-4 border-tertiary-fixed scale-98 active:opacity-90 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="font-label-md text-label-md">Creación Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-md text-label-md">Revisión Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Aprobación Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+<span class="font-label-md text-label-md">Listado Maestro</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">published_with_changes</span>
+<span class="font-label-md text-label-md">Control de Cambios</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">file_copy</span>
+<span class="font-label-md text-label-md">Copias Controladas</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Documentos Obsoletos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="font-label-md text-label-md">Documentos Externos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="font-label-md text-label-md">Registros</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">medication</span>
+<span class="font-label-md text-label-md">Radiofarmacia / BPER</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Auditoría y Reportes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Usuarios y Permisos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">Alerta y Notificaciones</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 active:opacity-90" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Trazabilidad / Bitácora</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-xxl z-40 bg-surface border-b border-outline-variant bg-surface/90 backdrop-blur-md flex justify-between items-center px-xl">
+<div class="flex items-center gap-md">
+<h1 class="text-headline-md font-headline-md text-on-surface">Gestor Documental IPS</h1>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-sm">
+<button class="bg-surface-container-lowest border border-outline px-md py-sm rounded-full font-label-md text-label-md text-primary hover:bg-surface-container-high transition-all cursor-pointer active:scale-95">Generar Reporte Auditoría</button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-full font-label-md text-label-md hover:bg-primary-fixed-variant transition-all cursor-pointer active:scale-95 flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    Nuevo documento
+                </button>
+</div>
+<div class="flex items-center gap-sm border-l border-outline-variant pl-lg">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-[32px] h-[32px] rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-md ml-sm cursor-pointer border border-outline-variant">
+                    US
+                </div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width mt-xxl p-xl max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="font-display-lg text-display-lg text-on-surface">Dashboard de Control Documental</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Resumen general del estado del sistema de gestión de calidad.</p>
+</div>
+<!-- KPI Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg mb-xl">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0px_2px_4px_rgba(0,0,0,0.05)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Documentos Vigentes</h3>
+<div class="p-sm bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-surface">1,245</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0px_2px_4px_rgba(0,0,0,0.05)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Próximos a Vencer</h3>
+<div class="p-sm bg-secondary-fixed rounded-lg text-secondary">
+<span class="material-symbols-outlined">event_upcoming</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-surface">14</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-error-container border border-error rounded-xl p-lg shadow-[0px_2px_4px_rgba(0,0,0,0.05)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-md text-label-md text-on-error-container uppercase tracking-wider">Vencidos</h3>
+<div class="p-sm bg-error text-on-error rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-error-container">3</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0px_2px_4px_rgba(0,0,0,0.05)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Copias Controladas Activas</h3>
+<div class="p-sm bg-tertiary-fixed rounded-lg text-tertiary">
+<span class="material-symbols-outlined">content_copy</span>
+</div>
+</div>
+<div>
+<span class="font-display-lg text-display-lg text-on-surface">342</span>
+</div>
+</div>
+</div>
+<!-- Two Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Mis Pendientes -->
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_2px_4px_rgba(0,0,0,0.05)] overflow-hidden h-full">
+<div class="p-lg border-b border-outline-variant bg-surface">
+<h3 class="font-headline-md text-headline-md text-on-surface">Mis Pendientes</h3>
+</div>
+<div class="p-md flex flex-col gap-md">
+<!-- Pending Item 1 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">rate_review</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pendientes de revisión (2)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Documentos asignados</p>
+</div>
+</div>
+<button class="px-md py-sm bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors">
+                                Revisar
+                            </button>
+</div>
+<!-- Pending Item 2 -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-[40px] h-[40px] rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">fact_check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pendientes de aprobación (5)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Requieren firma digital</p>
+</div>
+</div>
+<button class="px-md py-sm bg-secondary text-on-secondary rounded-full font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+                                Aprobar
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Alertas Críticas -->
+<div class="col-span-1 lg:col-span-8">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_2px_4px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-lg border-b border-outline-variant bg-surface flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Alertas Críticas ISO 9001 / BPER</h3>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-xs">
+                            Ver todas <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-md font-label-md text-label-md text-on-surface-variant">ID Doc</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Nombre</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Tipo de Alerta</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Fecha Límite</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant text-right">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code-sm text-code-sm text-on-surface">PRO-015</td>
+<td class="p-md font-body-md text-body-md text-on-surface font-medium">Protocolo de Limpieza en Áreas Blancas</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span> Vencimiento
+                                        </span>
+</td>
+<td class="p-md font-body-sm text-body-sm text-error font-medium">Hace 2 días</td>
+<td class="p-md text-right">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code-sm text-code-sm text-on-surface">MN-002</td>
+<td class="p-md font-body-md text-body-md text-on-surface font-medium">Manual de Calidad ISO 9001:2015</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">campaign</span> Sin Socializar
+                                        </span>
+</td>
+<td class="p-md font-body-sm text-body-sm text-on-surface-variant">15 Oct 2023</td>
+<td class="p-md text-right">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-md font-code-sm text-code-sm text-on-surface">FR-045</td>
+<td class="p-md font-body-md text-body-md text-on-surface font-medium">Registro de Temperatura Cava de Reactivos</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-variant text-on-surface-variant font-label-md text-label-md gap-xs border border-outline-variant">
+<span class="material-symbols-outlined" style="font-size: 14px;">archive</span> Retiro Pendiente
+                                        </span>
+</td>
+<td class="p-md font-body-sm text-body-sm text-on-surface-variant">20 Oct 2023</td>
+<td class="p-md text-right">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

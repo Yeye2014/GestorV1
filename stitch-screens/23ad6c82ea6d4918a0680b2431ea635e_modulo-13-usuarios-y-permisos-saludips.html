@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Usuarios y Permisos - Gestor Documental IPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"tertiary-fixed-dim": "#5dd6f3", "surface-tint": "#0c56d0", "on-primary-fixed": "#001848", tertiary: "#004b58", "tertiary-fixed": "#adecff", "outline-variant": "#c3c6d6", "surface-container-highest": "#e1e2e4", "surface-variant": "#e1e2e4", "on-primary-fixed-variant": "#0040a2", "on-error-container": "#93000a", "surface-dim": "#d9dadc", "secondary-fixed": "#d5e4fa", "primary-fixed": "#dae2ff", outline: "#737685", "surface-container": "#edeef0", "on-background": "#191c1e", "tertiary-container": "#006476", "secondary-container": "#d2e1f7", "on-tertiary-fixed-variant": "#004e5d", "on-tertiary-container": "#70e2ff", secondary: "#516072", "on-surface": "#191c1e", "surface-bright": "#f8f9fb", "surface-container-high": "#e7e8ea", "on-tertiary-fixed": "#001f26", surface: "#f8f9fb", "inverse-primary": "#b2c5ff", background: "#f8f9fb", "inverse-on-surface": "#f0f1f3", "on-secondary-fixed": "#0d1c2d", "surface-container-low": "#f2f4f6", "on-secondary-container": "#556477", "error-container": "#ffdad6", error: "#ba1a1a", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "primary-container": "#0052cc", "on-primary-container": "#c4d2ff", "inverse-surface": "#2e3132", "primary-fixed-dim": "#b2c5ff", "on-error": "#ffffff", "secondary-fixed-dim": "#b9c8de", "on-tertiary": "#ffffff", "on-surface-variant": "#434654", "on-secondary-fixed-variant": "#39485a", "on-secondary": "#ffffff", primary: "#003d9b"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xxl: "48px", xs: "4px", lg: "24px", "container-max": "1440px", md: "16px", "sidebar-width": "260px", base: "8px", sm: "12px", xl: "32px"}, fontFamily: {"body-md": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "code-sm": ["Inter"], "headline-lg-mobile": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "code-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant flex justify-between items-center px-xl w-full z-40 transition-all duration-200 ease-in-out focus-within:ring-2 focus-within:ring-primary">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim">IPS Compliance Manager</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative on_left">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full text-body-sm font-body-sm border-none focus:ring-2 focus:ring-primary text-on-surface-variant placeholder:text-on-surface-variant/70 w-64 transition-all" placeholder="Buscar..." type="text"/>
+</div>
+<button aria-label="help" class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button aria-label="settings" class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant flex items-center justify-center">
+<img alt="Usuario Administrador" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyxY1El7NfWm-BKl_l9VwH_1MPEfMcwRW941fPUMgKc4fUmKrRHJIo0XG_PvYBFMMSWYndXHheVQrPKxwmWLt-rANdHKy8RLJ8M61CoJERa46RwVKOrMkMd1T8S5zuMb9z7h4wMuD_t88m4q3fVQ-sq_P2BR8LjueTuKKT_E9TG1Lim-oif7c-_CuKr2sJ9EzZf2s-vFU4185x5bxTFQ9AB4dhnj6IN4ysp4q2L68pTq4o6z5VkPm3o1ZPUbQoZrm6vImHMXVJqRye"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-width bg-secondary dark:bg-on-secondary-container shadow-xl flex flex-col h-screen overflow-y-auto py-lg z-50">
+<div class="px-md mb-8 flex flex-col items-center">
+<img alt="Gestor Documental Logo" class="h-12 w-auto mb-4 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+<h2 class="font-headline-md text-headline-md font-bold text-on-primary text-center">Gestor Documental IPS</h2>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim mt-1">Cumplimiento Normativo</p>
+</div>
+<ul class="flex flex-col gap-1 w-full flex-grow">
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Creación Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>Revisión Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span>Aprobación Documental</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Listado Maestro</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Control de Cambios</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="print_disabled">print_disabled</span>
+<span>Copias Controladas</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="auto_delete">auto_delete</span>
+<span>Documentos Obsoletos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_download">cloud_download</span>
+<span>Documentos Externos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Registros</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+<span>Radiofarmacia / BPER</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Auditoría y Reportes</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE -->
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-tertiary-fixed-dim font-bold bg-on-secondary-fixed-variant rounded-lg mx-2 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Usuarios y Permisos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span>Alerta y Notificaciones</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 font-body-sm text-body-sm text-on-secondary hover:bg-on-secondary-fixed-variant/50 transition-colors mx-2 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings_backup_restore">settings_backup_restore</span>
+<span>Trazabilidad / Bitácora</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[260px] mt-16 p-xl max-w-container-max mx-auto min-h-[calc(100vh-64px)] relative">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Administración de Usuarios y Roles Documentales</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Gestione los accesos y privilegios de los colaboradores del sistema.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-surface text-primary border border-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Exportar matriz de permisos
+                </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Crear nuevo usuario
+                </button>
+</div>
+</div>
+<!-- Filters Section (Glassmorphism inspired card) -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 shadow-[0px_2px_4px_rgba(0,0,0,0.05)] rounded-xl p-6 mb-8 backdrop-blur-sm">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Search -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Buscar Usuario</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md font-body-md transition-shadow" placeholder="Nombre, correo o cargo..." type="text"/>
+</div>
+</div>
+<!-- Role Filter -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Rol en el Sistema</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2 appearance-none bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md font-body-md text-on-background transition-shadow">
+<option value="">Todos los Roles</option>
+<option value="elaborador">Elaborador</option>
+<option value="revisor">Revisor</option>
+<option value="aprobador">Aprobador</option>
+<option value="lector">Lector</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+<!-- Process Filter -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Proceso Asignado</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2 appearance-none bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md font-body-md text-on-background transition-shadow">
+<option value="">Todos los Procesos</option>
+<option value="calidad">Gestión de Calidad</option>
+<option value="clinica">Atención Clínica</option>
+<option value="farmacia">Radiofarmacia</option>
+<option value="admin">Administración</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Users Table (Regulatory Focus) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0px_2px_4px_rgba(0,0,0,0.05)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Usuario / Cargo</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Proceso</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Rol en el Sistema</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Estado</th>
+<th class="py-4 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- User Row 1 (Selected/Active styling demo) -->
+<tr class="hover:bg-surface-container-low transition-colors bg-primary-fixed/20 relative cursor-pointer" onclick="document.getElementById('drawer').classList.remove('translate-x-full'); document.getElementById('drawer-overlay').classList.remove('hidden');">
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-secondary-container overflow-hidden flex-shrink-0">
+<img alt="Avatar Dra. Elena Rojas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCmsnAsgfIddzkosNLb2y7EfVoKhydMk5pcEQc0Gj00lyQqIIFGgHkRzorZxOEDRwxaQn8YjcKQU_LQcGx7zk2nsiwxt6TZwtzbaJHoEJNnMcx1B9DPVqRJfPQlWhxoHyQCsEBmmCYDxDbqp7OJzw9HRLhkEn6S3DBxp9dmi3vxX3r7EOOMukmwem_nfMN2DLB2m9MqUh3WMUxKdnlCXBCwTiSNsJ385muSiv8pL8GHl08PxDiMDX1-qhzsGgSoh5P96bGKdVLVvdT"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-background">Dra. Elena Rojas</div>
+<div class="font-body-sm text-on-surface-variant">Directora Médica</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-on-background">Atención Clínica</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F5E9] text-[#1B5E20] border border-[#C8E6C9]">Aprobador</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Activo
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-primary hover:bg-primary-container hover:text-on-primary-container rounded-md transition-colors" title="Asignar permisos">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" title="Trazabilidad">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container hover:text-on-error-container rounded-md transition-colors" title="Bloquear">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-tertiary-container overflow-hidden flex-shrink-0 flex items-center justify-center text-on-tertiary font-bold">
+                                        CM
+                                    </div>
+<div>
+<div class="font-body-md font-semibold text-on-background">Carlos Mendoza</div>
+<div class="font-body-sm text-on-surface-variant">Jefe de Calidad</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-on-background">Gestión de Calidad</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF8E1] text-[#F57F17] border border-[#FFECB3]">Revisor</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Activo
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-primary hover:bg-primary-container hover:text-on-primary-container rounded-md transition-colors" title="Asignar permisos">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" title="Trazabilidad">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container hover:text-on-error-container rounded-md transition-colors" title="Bloquear">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest/50">
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-secondary-container overflow-hidden flex-shrink-0">
+<img alt="Avatar Ana Silva" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq2pZ1CbJqWHjjetKqFlpmUGtBrLcNwUm5UV9XleIDxlR-YG1xUh_SKM7dfZ9ZydqlmpIQRW2tPpAbZ4wVDH4FQ4rBk3jFIxQH7GvR5sDg1VfcI50QivXeopoLBKwN8yuZXdRcPBQGVTtWyEFwMKpXG_cI1SVwZ3U06xKBWVKDiGA6sqJYWkZHdYi4hO5FHxie5sJjNx7pdiZ8TDoPiEmoUgVdqF1wMA4wC_5PxiL8hJBf5Uu_lrPbHB3wsOqBw2vvW1eKaVGkE8nR"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-background">Ana Silva</div>
+<div class="font-body-sm text-on-surface-variant">Asistente Administrativa</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-on-background">Administración</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E3F2FD] text-[#1565C0] border border-[#BBDEFB]">Elaborador</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Activo
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-primary hover:bg-primary-container hover:text-on-primary-container rounded-md transition-colors" title="Asignar permisos">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" title="Trazabilidad">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container hover:text-on-error-container rounded-md transition-colors" title="Bloquear">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- User Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors opacity-75">
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-surface-variant overflow-hidden flex-shrink-0 flex items-center justify-center text-on-surface-variant font-bold">
+                                        JT
+                                    </div>
+<div>
+<div class="font-body-md font-semibold text-on-background line-through">Javier Torres</div>
+<div class="font-body-sm text-on-surface-variant">Técnico Radiofarmacia</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-on-background">Radiofarmacia</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F5F5] text-[#616161] border border-[#E0E0E0]">Lector</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Bloqueado
+                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-on-surface-variant opacity-50 cursor-not-allowed rounded-md" disabled="" title="Asignar permisos">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" title="Trazabilidad">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" title="Desbloquear">
+<span class="material-symbols-outlined text-[20px]">lock_open</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface border-t border-outline-variant px-6 py-3 flex items-center justify-between">
+<div class="font-body-sm text-on-surface-variant">
+                    Mostrando 1 a 4 de 24 usuarios
+                </div>
+<div class="flex gap-1">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-highest disabled:opacity-50"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-body-sm font-medium">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-highest text-on-surface-variant font-body-sm font-medium">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-highest text-on-surface-variant font-body-sm font-medium">3</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-highest"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Drawer: Permission Details -->
+<div class="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 transition-opacity hidden" id="drawer-overlay" onclick="document.getElementById('drawer').classList.add('translate-x-full'); this.classList.add('hidden');"></div>
+<!-- Changed initial state to translate-x-0 to match the prompt's requirement to show the detail panel. If it needs to be hidden initially, change translate-x-0 to translate-x-full -->
+<aside class="fixed top-0 right-0 w-full max-w-md h-full bg-surface-container-lowest shadow-[-4px_0_24px_rgba(0,0,0,0.1)] z-50 transform translate-x-0 transition-transform duration-300 ease-in-out flex flex-col border-l border-outline-variant" id="drawer">
+<!-- Drawer Header -->
+<div class="p-6 border-b border-outline-variant flex justify-between items-start bg-surface">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Detalle de Permisos</h3>
+<p class="font-body-sm text-on-surface-variant mt-1">Configuración de accesos por módulo</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" onclick="document.getElementById('drawer').classList.add('translate-x-full'); document.getElementById('drawer-overlay').classList.add('hidden');">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- User Profile Card in Drawer -->
+<div class="p-6 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-full bg-secondary-container overflow-hidden border-2 border-primary">
+<img alt="Avatar Dra. Elena Rojas Detalle" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuT6g5CRGPziD8cCMZ6UePWz_0XTvZiMzPXyok-8Ilcp3uCYWDG4e-dJJj6QuoXEYcsNDyJZfrMSo_TgnlO2R_lxJa72CZR2jK8v_6vZX7W4zJJPlXOTdJ0WkDXZahCXzR9xaOo2p2mSDxo-SpL-5eZv0fs8UGvVT3xLwKVZHb7H9lTHp-mXRK2SZlt0QwUIQKtH69Fb8WY_Ku9LxOeyAzzP9QkM-tEcMpOudKDPGFRzHrt5KwKR6m9c09uUAJiLHYFFhjZTHKSHtQ"/>
+</div>
+<div>
+<h4 class="font-headline-sm text-[20px] font-semibold text-on-background leading-tight">Dra. Elena Rojas</h4>
+<p class="font-body-md text-on-surface-variant">Directora Médica</p>
+<div class="mt-2 flex gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8F5E9] text-[#1B5E20] border border-[#C8E6C9]">Aprobador Global</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface border border-outline-variant text-on-surface-variant">ID: 84729</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Permissions List -->
+<div class="flex-1 overflow-y-auto p-6">
+<div class="space-y-6">
+<!-- Module Group 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-high px-4 py-3 border-b border-outline-variant font-label-md text-label-md text-on-background font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">edit_note</span>
+                        Creación y Revisión Documental
+                    </div>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Lectura</div>
+<div class="font-body-sm text-on-surface-variant">Ver documentos en borrador</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary opacity-70 cursor-not-allowed"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Escritura</div>
+<div class="font-body-sm text-on-surface-variant">Crear y editar borradores</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Aprobación Técnica</div>
+<div class="font-body-sm text-on-surface-variant">Pasar a fase de firma final</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Module Group 2 -->
+<div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-high px-4 py-3 border-b border-outline-variant font-label-md text-label-md text-on-background font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+                        Aprobación y Firmas
+                    </div>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Firma Digital (Token)</div>
+<div class="font-body-sm text-on-surface-variant">Autorizar publicación de documentos</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Rechazo con Observación</div>
+<div class="font-body-sm text-on-surface-variant">Devolver a revisión con notas</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Module Group 3 -->
+<div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-high px-4 py-3 border-b border-outline-variant font-label-md text-label-md text-on-background font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">inventory_2</span>
+                        Gestión de Archivo Central
+                    </div>
+<div class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Imprimir Copias Controladas</div>
+<div class="font-body-sm text-on-surface-variant">Generar PDFs con marca de agua</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-background font-medium">Marcar Obsoleto</div>
+<div class="font-body-sm text-on-surface-variant">Retirar documento de circulación</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="p-6 border-t border-outline-variant bg-surface flex justify-end gap-3">
+<button class="px-6 py-2.5 border border-outline-variant rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="document.getElementById('drawer').classList.add('translate-x-full'); document.getElementById('drawer-overlay').classList.add('hidden');">
+                Cancelar
+            </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+                Guardar Cambios
+            </button>
+</div>
+</aside>
+</body></html>

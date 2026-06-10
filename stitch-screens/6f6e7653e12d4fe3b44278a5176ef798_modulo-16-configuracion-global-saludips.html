@@ -1,0 +1,1851 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Configuración Global del Sistema - SaludIPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#737685",
+                      "on-surface": "#191c1e",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-tertiary-container": "#70e2ff",
+                      "on-primary-fixed": "#001848",
+                      "background": "#f8f9fb",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "tertiary-fixed": "#adecff",
+                      "on-tertiary-fixed": "#001f26",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e7e8ea",
+                      "on-secondary-fixed-variant": "#39485a",
+                      "tertiary-fixed-dim": "#5dd6f3",
+                      "on-secondary-container": "#556477",
+                      "on-error": "#ffffff",
+                      "surface-container": "#edeef0",
+                      "on-surface-variant": "#434654",
+                      "inverse-on-surface": "#f0f1f3",
+                      "outline-variant": "#c3c6d6",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#d2e1f7",
+                      "on-background": "#191c1e",
+                      "on-secondary-fixed": "#0d1c2d",
+                      "on-primary-container": "#c4d2ff",
+                      "tertiary": "#004b58",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#0052cc",
+                      "surface-tint": "#0c56d0",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-error-container": "#93000a",
+                      "secondary": "#516072",
+                      "surface-dim": "#d9dadc",
+                      "surface": "#f8f9fb",
+                      "secondary-fixed": "#d5e4fa",
+                      "surface-container-low": "#f2f4f6",
+                      "inverse-primary": "#b2c5ff",
+                      "surface-variant": "#e1e2e4",
+                      "surface-bright": "#f8f9fb",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "tertiary-container": "#006476",
+                      "primary-fixed": "#dae2ff",
+                      "primary": "#003d9b",
+                      "on-tertiary-fixed-variant": "#004e5d",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "xxl": "48px",
+                      "sm": "12px",
+                      "sidebar-width": "260px",
+                      "base": "8px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "container-max": "1440px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "code-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+      </style>
+<!-- React dependencies for the interactive tab system -->
+<script crossorigin="" src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<script>'use strict';
+
+var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
+
+var _React = React,
+    useState = _React.useState;
+
+
+var ConfigSettingsApp = function ConfigSettingsApp() {
+    var _useState = useState('identity'),
+        _useState2 = _slicedToArray(_useState, 2),
+        activeTab = _useState2[0],
+        setActiveTab = _useState2[1];
+
+    var tabs = [{ id: 'identity', label: 'Identidad Institucional', icon: 'corporate_fare' }, { id: 'parameters', label: 'Parametrización', icon: 'tune' }, { id: 'processes', label: 'Macroprocesos', icon: 'account_tree' }, { id: 'routing', label: 'Matriz de Enrutamiento', icon: 'route' }];
+
+    return React.createElement(
+        'div',
+        { className: 'w-full h-full flex flex-col gap-lg animate-fade-in' },
+        React.createElement(
+            'div',
+            { className: 'flex flex-col md:flex-row md:items-end justify-between gap-md mb-md' },
+            React.createElement(
+                'div',
+                null,
+                React.createElement(
+                    'h2',
+                    { className: 'font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs' },
+                    'Configuraci\xF3n Global del Sistema'
+                ),
+                React.createElement(
+                    'p',
+                    { className: 'font-body-lg text-body-lg text-on-surface-variant' },
+                    'Administraci\xF3n y parametrizaci\xF3n institucional de SaludIPS.'
+                )
+            ),
+            React.createElement(
+                'div',
+                { className: 'flex items-center gap-sm' },
+                React.createElement(
+                    'button',
+                    { className: 'flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors' },
+                    React.createElement(
+                        'span',
+                        { className: 'material-symbols-outlined text-[20px]' },
+                        'history'
+                    ),
+                    'Historial de Cambios'
+                ),
+                React.createElement(
+                    'button',
+                    { className: 'flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-primary/90 shadow-sm transition-colors' },
+                    React.createElement(
+                        'span',
+                        { className: 'material-symbols-outlined text-[20px]' },
+                        'save'
+                    ),
+                    'Guardar Cambios'
+                )
+            )
+        ),
+        React.createElement(
+            'div',
+            { className: 'w-full border-b border-surface-variant mb-md overflow-x-auto no-scrollbar' },
+            React.createElement(
+                'div',
+                { className: 'flex min-w-max gap-xl px-2' },
+                tabs.map(function (tab) {
+                    return React.createElement(
+                        'button',
+                        {
+                            key: tab.id,
+                            onClick: function onClick() {
+                                return setActiveTab(tab.id);
+                            },
+                            className: 'flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap ' + (activeTab === tab.id ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant')
+                        },
+                        React.createElement(
+                            'span',
+                            { className: 'material-symbols-outlined text-[20px] ' + (activeTab === tab.id ? 'filled' : '') },
+                            tab.icon
+                        ),
+                        tab.label
+                    );
+                })
+            )
+        ),
+        React.createElement(
+            'div',
+            { className: 'flex-1 w-full relative' },
+            activeTab === 'identity' && React.createElement(
+                'div',
+                { className: 'grid grid-cols-1 lg:grid-cols-3 gap-lg animate-fade-in' },
+                React.createElement(
+                    'div',
+                    { className: 'lg:col-span-2 flex flex-col gap-lg' },
+                    React.createElement(
+                        'div',
+                        { className: 'bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant' },
+                        React.createElement(
+                            'h3',
+                            { className: 'font-headline-md text-headline-md text-on-surface mb-md' },
+                            'Informaci\xF3n Legal'
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'grid grid-cols-1 md:grid-cols-2 gap-md' },
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col gap-xs' },
+                                React.createElement(
+                                    'label',
+                                    { className: 'font-label-md text-label-md text-on-surface-variant' },
+                                    'Nombre Legal'
+                                ),
+                                React.createElement('input', { type: 'text', defaultValue: 'SaludIPS S.A.S.', className: 'w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md' })
+                            ),
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col gap-xs' },
+                                React.createElement(
+                                    'label',
+                                    { className: 'font-label-md text-label-md text-on-surface-variant' },
+                                    'NIT'
+                                ),
+                                React.createElement('input', { type: 'text', defaultValue: '900.123.456-7', className: 'w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md' })
+                            ),
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col gap-xs md:col-span-2' },
+                                React.createElement(
+                                    'label',
+                                    { className: 'font-label-md text-label-md text-on-surface-variant' },
+                                    'Direcci\xF3n Principal'
+                                ),
+                                React.createElement('input', { type: 'text', defaultValue: 'Av. Principal #123-45, Torre M\xE9dica', className: 'w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md' })
+                            )
+                        )
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant' },
+                        React.createElement(
+                            'h3',
+                            { className: 'font-headline-md text-headline-md text-on-surface mb-md' },
+                            'Plantillas de Documentos Oficiales'
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'flex flex-col gap-lg' },
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col gap-sm' },
+                                React.createElement(
+                                    'label',
+                                    { className: 'font-label-md text-label-md text-on-surface-variant flex items-center justify-between' },
+                                    React.createElement(
+                                        'span',
+                                        null,
+                                        'Encabezado de Documento'
+                                    ),
+                                    React.createElement(
+                                        'button',
+                                        { className: 'text-primary hover:text-primary-container text-sm font-medium' },
+                                        'Insertar Variables'
+                                    )
+                                ),
+                                React.createElement(
+                                    'div',
+                                    { className: 'border border-outline-variant rounded-lg overflow-hidden' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'bg-surface-container-low border-b border-outline-variant p-2 flex gap-2' },
+                                        React.createElement(
+                                            'button',
+                                            { className: 'p-1 text-on-surface-variant hover:bg-surface-container-high rounded' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[18px]' },
+                                                'format_bold'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'p-1 text-on-surface-variant hover:bg-surface-container-high rounded' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[18px]' },
+                                                'format_italic'
+                                            )
+                                        ),
+                                        React.createElement('div', { className: 'w-px h-6 bg-outline-variant mx-1' }),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'p-1 text-on-surface-variant hover:bg-surface-container-high rounded' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[18px]' },
+                                                'format_align_left'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'p-1 text-on-surface-variant hover:bg-surface-container-high rounded' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[18px]' },
+                                                'format_align_center'
+                                            )
+                                        )
+                                    ),
+                                    React.createElement('textarea', { rows: '3', className: 'w-full border-0 focus:ring-0 p-md font-body-sm resize-none', defaultValue: 'SISTEMA DE GESTI\xD3N DE CALIDAD\n{DOCUMENT_TITLE} - {DOCUMENT_CODE}' })
+                                )
+                            ),
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col gap-sm' },
+                                React.createElement(
+                                    'label',
+                                    { className: 'font-label-md text-label-md text-on-surface-variant flex items-center justify-between' },
+                                    React.createElement(
+                                        'span',
+                                        null,
+                                        'Pie de P\xE1gina'
+                                    )
+                                ),
+                                React.createElement(
+                                    'div',
+                                    { className: 'border border-outline-variant rounded-lg overflow-hidden' },
+                                    React.createElement('textarea', { rows: '2', className: 'w-full border-0 focus:ring-0 p-md font-body-sm resize-none bg-surface-container-lowest', defaultValue: 'Versi\xF3n: {VERSION} | Fecha de Aprobaci\xF3n: {APPROVAL_DATE}\nCopia no controlada si se imprime.' })
+                                )
+                            )
+                        )
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'lg:col-span-1' },
+                    React.createElement(
+                        'div',
+                        { className: 'bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant h-full' },
+                        React.createElement(
+                            'h3',
+                            { className: 'font-headline-md text-headline-md text-on-surface mb-md' },
+                            'Logotipo Institucional'
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'flex flex-col items-center justify-center p-xl border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group' },
+                            React.createElement('img', { src: 'https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ', alt: 'SaludIPS Logo Preview', className: 'h-16 w-auto object-contain mb-lg opacity-80 group-hover:opacity-100 transition-opacity' }),
+                            React.createElement(
+                                'div',
+                                { className: 'flex flex-col items-center text-center gap-xs' },
+                                React.createElement(
+                                    'span',
+                                    { className: 'material-symbols-outlined text-outline text-[32px]' },
+                                    'cloud_upload'
+                                ),
+                                React.createElement(
+                                    'p',
+                                    { className: 'font-label-md text-label-md text-on-surface' },
+                                    'Arrastrar nuevo logo o hacer clic'
+                                ),
+                                React.createElement(
+                                    'p',
+                                    { className: 'font-body-sm text-body-sm text-on-surface-variant' },
+                                    'PNG o SVG, m\xE1ximo 2MB.',
+                                    React.createElement('br', null),
+                                    'Fondo transparente recomendado.'
+                                )
+                            )
+                        )
+                    )
+                )
+            ),
+            activeTab === 'parameters' && React.createElement(
+                'div',
+                { className: 'bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden animate-fade-in flex flex-col h-full min-h-[500px]' },
+                React.createElement(
+                    'div',
+                    { className: 'p-lg border-b border-surface-variant flex justify-between items-center bg-surface-container-lowest' },
+                    React.createElement(
+                        'div',
+                        null,
+                        React.createElement(
+                            'h3',
+                            { className: 'font-headline-md text-headline-md text-on-surface' },
+                            'Nomenclatura Documental'
+                        ),
+                        React.createElement(
+                            'p',
+                            { className: 'font-body-sm text-body-sm text-on-surface-variant' },
+                            'Gesti\xF3n de prefijos y consecutivos para la codificaci\xF3n autom\xE1tica.'
+                        )
+                    ),
+                    React.createElement(
+                        'button',
+                        { className: 'flex items-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80 transition-colors' },
+                        React.createElement(
+                            'span',
+                            { className: 'material-symbols-outlined' },
+                            'add'
+                        ),
+                        'Nueva Sigla'
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'overflow-x-auto' },
+                    React.createElement(
+                        'table',
+                        { className: 'w-full text-left border-collapse' },
+                        React.createElement(
+                            'thead',
+                            null,
+                            React.createElement(
+                                'tr',
+                                { className: 'bg-surface-container-low border-b border-outline-variant' },
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold' },
+                                    'Sigla'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold' },
+                                    'Significado (Tipo de Documento)'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold' },
+                                    'Consecutivo Actual'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold w-24' },
+                                    'Acciones'
+                                )
+                            )
+                        ),
+                        React.createElement(
+                            'tbody',
+                            { className: 'divide-y divide-surface-variant' },
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/50 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded' },
+                                        'POE'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-body-md text-body-md text-on-surface' },
+                                    'Procedimiento Operativo Est\xE1ndar'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface-variant' },
+                                    '0045'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex gap-2' },
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-primary transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'edit'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-error transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'delete'
+                                            )
+                                        )
+                                    )
+                                )
+                            ),
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/50 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded' },
+                                        'MNL'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-body-md text-body-md text-on-surface' },
+                                    'Manual Institucional'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface-variant' },
+                                    '0012'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex gap-2' },
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-primary transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'edit'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-error transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'delete'
+                                            )
+                                        )
+                                    )
+                                )
+                            ),
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/50 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded' },
+                                        'GIA'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-body-md text-body-md text-on-surface' },
+                                    'Gu\xEDa de Pr\xE1ctica Cl\xEDnica'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface-variant' },
+                                    '0128'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex gap-2' },
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-primary transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'edit'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-error transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'delete'
+                                            )
+                                        )
+                                    )
+                                )
+                            ),
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/50 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded' },
+                                        'FRM'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-body-md text-body-md text-on-surface' },
+                                    'Formato / Registro'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md font-code-sm text-code-sm text-on-surface-variant' },
+                                    '0541'
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex gap-2' },
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-primary transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'edit'
+                                            )
+                                        ),
+                                        React.createElement(
+                                            'button',
+                                            { className: 'text-secondary hover:text-error transition-colors' },
+                                            React.createElement(
+                                                'span',
+                                                { className: 'material-symbols-outlined text-[20px]' },
+                                                'delete'
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                )
+            ),
+            activeTab === 'processes' && React.createElement(
+                'div',
+                { className: 'bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant p-lg animate-fade-in' },
+                React.createElement(
+                    'div',
+                    { className: 'flex justify-between items-center mb-lg' },
+                    React.createElement(
+                        'div',
+                        null,
+                        React.createElement(
+                            'h3',
+                            { className: 'font-headline-md text-headline-md text-on-surface' },
+                            'Estructura de Servicios y Procesos'
+                        ),
+                        React.createElement(
+                            'p',
+                            { className: 'font-body-sm text-body-sm text-on-surface-variant' },
+                            'Defina las \xE1reas y asigne responsables de calidad para cada macroproceso.'
+                        )
+                    ),
+                    React.createElement(
+                        'button',
+                        { className: 'flex items-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md border border-outline text-on-surface hover:bg-surface-container-low transition-colors' },
+                        React.createElement(
+                            'span',
+                            { className: 'material-symbols-outlined' },
+                            'add_business'
+                        ),
+                        'A\xF1adir Proceso'
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md' },
+                    React.createElement(
+                        'div',
+                        { className: 'border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group' },
+                        React.createElement('div', { className: 'absolute top-0 left-0 w-1 h-full bg-primary' }),
+                        React.createElement(
+                            'div',
+                            { className: 'flex justify-between items-start mb-sm' },
+                            React.createElement(
+                                'div',
+                                { className: 'flex items-center gap-2' },
+                                React.createElement(
+                                    'div',
+                                    { className: 'w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'material-symbols-outlined text-[18px]' },
+                                        'vaccines'
+                                    )
+                                ),
+                                React.createElement(
+                                    'h4',
+                                    { className: 'font-label-md text-label-md text-on-surface font-bold' },
+                                    'Farmacia Hospitalaria'
+                                )
+                            ),
+                            React.createElement(
+                                'button',
+                                { className: 'text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity' },
+                                React.createElement(
+                                    'span',
+                                    { className: 'material-symbols-outlined text-[18px]' },
+                                    'more_vert'
+                                )
+                            )
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'mt-md' },
+                            React.createElement(
+                                'label',
+                                { className: 'font-body-sm text-body-sm text-on-surface-variant block mb-1' },
+                                'Responsable de Calidad'
+                            ),
+                            React.createElement(
+                                'select',
+                                { className: 'w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary' },
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Dr. Roberto S\xE1nchez'
+                                ),
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Dra. Maria L\xF3pez'
+                                )
+                            )
+                        )
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group' },
+                        React.createElement('div', { className: 'absolute top-0 left-0 w-1 h-full bg-tertiary' }),
+                        React.createElement(
+                            'div',
+                            { className: 'flex justify-between items-start mb-sm' },
+                            React.createElement(
+                                'div',
+                                { className: 'flex items-center gap-2' },
+                                React.createElement(
+                                    'div',
+                                    { className: 'w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'material-symbols-outlined text-[18px]' },
+                                        'biotech'
+                                    )
+                                ),
+                                React.createElement(
+                                    'h4',
+                                    { className: 'font-label-md text-label-md text-on-surface font-bold' },
+                                    'Laboratorio Cl\xEDnico'
+                                )
+                            ),
+                            React.createElement(
+                                'button',
+                                { className: 'text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity' },
+                                React.createElement(
+                                    'span',
+                                    { className: 'material-symbols-outlined text-[18px]' },
+                                    'more_vert'
+                                )
+                            )
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'mt-md' },
+                            React.createElement(
+                                'label',
+                                { className: 'font-body-sm text-body-sm text-on-surface-variant block mb-1' },
+                                'Responsable de Calidad'
+                            ),
+                            React.createElement(
+                                'select',
+                                { className: 'w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary' },
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Dra. Elena G\xF3mez'
+                                ),
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Lic. Carlos Ruiz'
+                                )
+                            )
+                        )
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group' },
+                        React.createElement('div', { className: 'absolute top-0 left-0 w-1 h-full bg-secondary' }),
+                        React.createElement(
+                            'div',
+                            { className: 'flex justify-between items-start mb-sm' },
+                            React.createElement(
+                                'div',
+                                { className: 'flex items-center gap-2' },
+                                React.createElement(
+                                    'div',
+                                    { className: 'w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'material-symbols-outlined text-[18px]' },
+                                        'stethoscope'
+                                    )
+                                ),
+                                React.createElement(
+                                    'h4',
+                                    { className: 'font-label-md text-label-md text-on-surface font-bold' },
+                                    'Consulta Externa'
+                                )
+                            ),
+                            React.createElement(
+                                'button',
+                                { className: 'text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity' },
+                                React.createElement(
+                                    'span',
+                                    { className: 'material-symbols-outlined text-[18px]' },
+                                    'more_vert'
+                                )
+                            )
+                        ),
+                        React.createElement(
+                            'div',
+                            { className: 'mt-md' },
+                            React.createElement(
+                                'label',
+                                { className: 'font-body-sm text-body-sm text-on-surface-variant block mb-1' },
+                                'Responsable de Calidad'
+                            ),
+                            React.createElement(
+                                'select',
+                                { className: 'w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary' },
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Dr. Andr\xE9s Pineda'
+                                ),
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Dra. Sofia Mendez'
+                                )
+                            )
+                        )
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'border-2 border-dashed border-outline-variant rounded-xl p-md bg-surface-container-low flex flex-col items-center justify-center min-h-[140px] cursor-pointer hover:bg-surface-container transition-colors' },
+                        React.createElement(
+                            'span',
+                            { className: 'material-symbols-outlined text-outline text-[32px] mb-2' },
+                            'add_circle'
+                        ),
+                        React.createElement(
+                            'span',
+                            { className: 'font-label-md text-label-md text-on-surface-variant' },
+                            'Nuevo Macroproceso'
+                        )
+                    )
+                )
+            ),
+            activeTab === 'routing' && React.createElement(
+                'div',
+                { className: 'bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden animate-fade-in flex flex-col' },
+                React.createElement(
+                    'div',
+                    { className: 'p-lg border-b border-surface-variant bg-surface-container-lowest' },
+                    React.createElement(
+                        'h3',
+                        { className: 'font-headline-md text-headline-md text-on-surface' },
+                        'Matriz de Flujos de Aprobaci\xF3n'
+                    ),
+                    React.createElement(
+                        'p',
+                        { className: 'font-body-sm text-body-sm text-on-surface-variant mt-1' },
+                        'Configure qui\xE9n revisa y qui\xE9n aprueba documentalmente seg\xFAn el origen y tipo de documento.'
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'mt-md flex gap-sm' },
+                        React.createElement(
+                            'div',
+                            { className: 'relative flex-1 max-w-xs' },
+                            React.createElement(
+                                'span',
+                                { className: 'material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]' },
+                                'filter_list'
+                            ),
+                            React.createElement(
+                                'select',
+                                { className: 'w-full pl-10 pr-8 py-2 border-outline-variant rounded-lg bg-surface font-body-sm focus:ring-primary' },
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Todos los Procesos'
+                                ),
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Farmacia Hospitalaria'
+                                ),
+                                React.createElement(
+                                    'option',
+                                    null,
+                                    'Laboratorio Cl\xEDnico'
+                                )
+                            )
+                        )
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'overflow-x-auto' },
+                    React.createElement(
+                        'table',
+                        { className: 'w-full text-left border-collapse min-w-[800px]' },
+                        React.createElement(
+                            'thead',
+                            null,
+                            React.createElement(
+                                'tr',
+                                { className: 'bg-surface-container-low border-b border-outline-variant' },
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4' },
+                                    'Origen (Proceso)'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4' },
+                                    'Tipo de Documento'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4' },
+                                    'Revisor Designado'
+                                ),
+                                React.createElement(
+                                    'th',
+                                    { className: 'p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4' },
+                                    'Aprobador Final'
+                                )
+                            )
+                        ),
+                        React.createElement(
+                            'tbody',
+                            { className: 'divide-y divide-surface-variant' },
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/30 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex items-center gap-2' },
+                                        React.createElement(
+                                            'span',
+                                            { className: 'material-symbols-outlined text-primary text-[18px]' },
+                                            'vaccines'
+                                        ),
+                                        React.createElement(
+                                            'span',
+                                            { className: 'font-body-md text-body-md text-on-surface' },
+                                            'Farmacia Hospitalaria'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30' },
+                                        'POE (Procedimiento)'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Responsable Calidad (\xC1rea)'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Comit\xE9 T\xE9cnico'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Jefe de \xC1rea'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Direcci\xF3n M\xE9dica'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Gerencia General'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Comit\xE9 de Calidad'
+                                        )
+                                    )
+                                )
+                            ),
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/30 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex items-center gap-2' },
+                                        React.createElement(
+                                            'span',
+                                            { className: 'material-symbols-outlined text-primary text-[18px]' },
+                                            'vaccines'
+                                        ),
+                                        React.createElement(
+                                            'span',
+                                            { className: 'font-body-md text-body-md text-on-surface' },
+                                            'Farmacia Hospitalaria'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30' },
+                                        'FRM (Formato)'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Jefe de \xC1rea'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Responsable Calidad (\xC1rea)'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Responsable Calidad (\xC1rea)'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Direcci\xF3n M\xE9dica'
+                                        )
+                                    )
+                                )
+                            ),
+                            React.createElement(
+                                'tr',
+                                { className: 'hover:bg-surface-container-low/30 transition-colors' },
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'div',
+                                        { className: 'flex items-center gap-2' },
+                                        React.createElement(
+                                            'span',
+                                            { className: 'material-symbols-outlined text-tertiary text-[18px]' },
+                                            'biotech'
+                                        ),
+                                        React.createElement(
+                                            'span',
+                                            { className: 'font-body-md text-body-md text-on-surface' },
+                                            'Laboratorio Cl\xEDnico'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'span',
+                                        { className: 'bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30' },
+                                        'MNL (Manual)'
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Comit\xE9 T\xE9cnico'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Responsable Calidad (\xC1rea)'
+                                        )
+                                    )
+                                ),
+                                React.createElement(
+                                    'td',
+                                    { className: 'p-md' },
+                                    React.createElement(
+                                        'select',
+                                        { className: 'w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors' },
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Gerencia General'
+                                        ),
+                                        React.createElement(
+                                            'option',
+                                            null,
+                                            'Direcci\xF3n M\xE9dica'
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'p-sm bg-surface-container-lowest border-t border-surface-variant flex justify-center' },
+                    React.createElement(
+                        'button',
+                        { className: 'text-primary hover:bg-primary-container/10 px-md py-sm rounded-lg font-label-md text-label-md transition-colors flex items-center gap-2' },
+                        React.createElement(
+                            'span',
+                            { className: 'material-symbols-outlined text-[18px]' },
+                            'add'
+                        ),
+                        'A\xF1adir Regla de Enrutamiento'
+                    )
+                )
+            )
+        )
+    );
+};
+
+var root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(ConfigSettingsApp, null));
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIklubGluZSBCYWJlbCBzY3JpcHQiXSwibmFtZXMiOlsiUmVhY3QiLCJ1c2VTdGF0ZSIsIkNvbmZpZ1NldHRpbmdzQXBwIiwiYWN0aXZlVGFiIiwic2V0QWN0aXZlVGFiIiwidGFicyIsImlkIiwibGFiZWwiLCJpY29uIiwibWFwIiwidGFiIiwicm9vdCIsIlJlYWN0RE9NIiwiY3JlYXRlUm9vdCIsImRvY3VtZW50IiwiZ2V0RWxlbWVudEJ5SWQiLCJyZW5kZXIiXSwibWFwcGluZ3MiOiI7Ozs7YUFDNkJBLEs7SUFBYkMsUSxVQUFBQSxROzs7QUFFUixJQUFNQyxvQkFBb0IsU0FBcEJBLGlCQUFvQixHQUFNO0FBQUEsb0JBQ01ELFNBQVMsVUFBVCxDQUROO0FBQUE7QUFBQSxRQUNyQkUsU0FEcUI7QUFBQSxRQUNWQyxZQURVOztBQUc1QixRQUFNQyxPQUFPLENBQ1QsRUFBRUMsSUFBSSxVQUFOLEVBQWtCQyxPQUFPLHlCQUF6QixFQUFvREMsTUFBTSxnQkFBMUQsRUFEUyxFQUVULEVBQUVGLElBQUksWUFBTixFQUFvQkMsT0FBTyxpQkFBM0IsRUFBOENDLE1BQU0sTUFBcEQsRUFGUyxFQUdULEVBQUVGLElBQUksV0FBTixFQUFtQkMsT0FBTyxlQUExQixFQUEyQ0MsTUFBTSxjQUFqRCxFQUhTLEVBSVQsRUFBRUYsSUFBSSxTQUFOLEVBQWlCQyxPQUFPLHdCQUF4QixFQUFrREMsTUFBTSxPQUF4RCxFQUpTLENBQWI7O0FBT0EsV0FDSTtBQUFBO0FBQUEsVUFBSyxXQUFVLG9EQUFmO0FBR0k7QUFBQTtBQUFBLGNBQUssV0FBVSxxRUFBZjtBQUNJO0FBQUE7QUFBQTtBQUNJO0FBQUE7QUFBQSxzQkFBSSxXQUFVLG9GQUFkO0FBQUE7QUFBQSxpQkFESjtBQUVJO0FBQUE7QUFBQSxzQkFBRyxXQUFVLG1EQUFiO0FBQUE7QUFBQTtBQUZKLGFBREo7QUFLSTtBQUFBO0FBQUEsa0JBQUssV0FBVSwwQkFBZjtBQUNJO0FBQUE7QUFBQSxzQkFBUSxXQUFVLDBMQUFsQjtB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QUFBQTtBQUZKO0FBREo7QUFoQko7QUFqREo7QUFUSjtBQURKLGlCQWpCSjtBQXNHSTtBQUFBO0FBQUEsc0JBQUssV0FBVSxzRkFBZjtBQUNJO0FBQUE7QUFBQSwwQkFBUSxXQUFVLHlJQUFsQjtBQUNJO0FBQUE7QUFBQSw4QkFBTSxXQUFVLHVDQUFoQjtBQUFBO0FBQUEseUJBREo7QUFBQTtBQUFBO0FBREo7QUF0R0o7QUE5T1I7QUEzQ0osS0FESjtBQTRZSCxDQXRaRDs7QUF3WkEsSUFBTVEsT0FBT0MsU0FBU0MsVUFBVCxDQUFvQkMsU0FBU0MsY0FBVCxDQUF3QixNQUF4QixDQUFwQixDQUFiO0FBQ0FKLEtBQUtLLE1BQUwsQ0FBWSxvQkFBQyxpQkFBRCxPQUFaIiwiZmlsZSI6IklubGluZSBCYWJlbCBzY3JpcHQiLCJzb3VyY2VzQ29udGVudCI6WyJcbiAgICAgICAgY29uc3QgeyB1c2VTdGF0ZSB9ID0gUmVhY3Q7XG5cbiAgICAgICAgY29uc3QgQ29uZmlnU2V0dGluZ3NBcHAgPSAoKSA9PiB7XG4gICAgICAgICAgICBjb25zdCBbYWN0aXZlVGFiLCBzZXRBY3RpdmVUYWJdID0gdXNlU3RhdGUoJ2lkZW50aXR5Jyk7XG5cbiAgICAgICAgICAgIGNvbnN0IHRhYnMgPSBbXG4gICAgICAgICAgICAgICAgeyBpZDogJ2lkZW50aXR5JywgbGFiZWw6ICdJZGVudGlkYWQgSW5zdGl0dWNpb25hbCcsIGljb246ICdjb3Jwb3JhdGVfZmFyZScgfSxcbiAgICAgICAgICAgICAgICB7IGlkOiAncGFyYW1ldGVycycsIGxhYmVsOiAnUGFyYW1ldHJpemFjacOzbicsIGljb246ICd0dW5lJyB9LFxuICAgICAgICAgICAgICAgIHsgaWQ6ICdwcm9jZXNzZXMnLCBsYWJlbDogJ01hY3JvcHJvY2Vzb3MnLCBpY29uOiAnYWNjb3VudF90cmVlJyB9LFxuICAgICAgICAgICAgICAgIHsgaWQ6ICdyb3V0aW5nJywgbGFiZWw6ICdNYXRyaXogZGUgRW5ydXRhbWllbnRvJywgaWNvbjogJ3JvdXRlJyB9XG4gICAgICAgICAgICBdO1xuXG4gICAgICAgICAgICByZXR1cm4gKFxuICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidy1mdWxsIGgtZnVsbCBmbGV4IGZsZXgtY29sIGdhcC1sZyBhbmltYXRlLWZhZGUtaW5cIj5cbiAgICAgICAgICAgICAgICAgICAgXG4gICAgICAgICAgICAgICAgICAgIHsvKiBIZWFkZXIgU2VjdGlvbiAqL31cbiAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGZsZXgtY29sIG1kOmZsZXgtcm93IG1kOml0ZW1zLWVuZCBqdXN0aWZ5LWJldHdlZW4gZ2FwLW1kIG1iLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICA8ZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9XCJmb250LWhlYWRsaW5lLWxnIHRleHQtaGVhZGxpbmUtbGctbW9iaWxlIG1kOnRleHQtaGVhZGxpbmUtbGcgdGV4dC1vbi1zdXJmYWNlIG1iLXhzXCI+Q29uZmlndXJhY2nDs24gR2xvYmFsIGRlbCBTaXN0ZW1hPC9oMj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJmb250LWJvZHktbGcgdGV4dC1ib2R5LWxnIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+QWRtaW5pc3RyYWNpw7NuIHkgcGFyYW1ldHJpemFjacOzbiBpbnN0aXR1Y2lvbmFsIGRlIFNhbHVkSVBTLjwvcD5cbiAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtc21cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdhcC0yIHB4LW1kIHB5LXNtIHJvdW5kZWQtbGcgZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIGJvcmRlciBib3JkZXItb3V0bGluZS12YXJpYW50IHRleHQtb24tc3VyZmFjZSBob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3cgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsyMHB4XVwiPmhpc3Rvcnk8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIEhpc3RvcmlhbCBkZSBDYW1iaW9zXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAtMiBweC1tZCBweS1zbSByb3VuZGVkLWxnIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCBiZy1wcmltYXJ5IHRleHQtb24tcHJpbWFyeSBob3ZlcjpiZy1wcmltYXJ5LzkwIHNoYWRvdy1zbSB0cmFuc2l0aW9uLWNvbG9yc1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzIwcHhdXCI+c2F2ZTwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgR3VhcmRhciBDYW1iaW9zXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgICAgey8qIE5hdmlnYXRpb24gVGFicyAqL31cbiAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LWZ1bGwgYm9yZGVyLWIgYm9yZGVyLXN1cmZhY2UtdmFyaWFudCBtYi1tZCBvdmVyZmxvdy14LWF1dG8gbm8tc2Nyb2xsYmFyXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggbWluLXctbWF4IGdhcC14bCBweC0yXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAge3RhYnMubWFwKCh0YWIpID0+IChcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvblxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAga2V5PXt0YWIuaWR9XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRBY3RpdmVUYWIodGFiLmlkKX1cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT17YGZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHBiLXNtIHB0LXhzIGJvcmRlci1iLTIgdHJhbnNpdGlvbi1hbGwgZHVyYXRpb24tMjAwIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB3aGl0ZXNwYWNlLW5vd3JhcCAke1xuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFjdGl2ZVRhYiA9PT0gdGFiLmlkIFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID8gJ2JvcmRlci1wcmltYXJ5IHRleHQtcHJpbWFyeScgXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgOiAnYm9yZGVyLXRyYW5zcGFyZW50IHRleHQtb24tc3VyZmFjZS12YXJpYW50IGhvdmVyOnRleHQtb24tc3VyZmFjZSBob3Zlcjpib3JkZXItb3V0bGluZS12YXJpYW50J1xuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfWB9XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17YG1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1bMjBweF0gJHthY3RpdmVUYWIgPT09IHRhYi5pZCA/ICdmaWxsZWQnIDogJyd9YH0+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAge3RhYi5pY29ufVxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAge3RhYi5sYWJlbH1cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgKSl9XG4gICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgICAgey8qIFRhYiBDb250ZW50IEFyZWEgKi99XG4gICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleC0xIHctZnVsbCByZWxhdGl2ZVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgXG4gICAgICAgICAgICAgICAgICAgICAgICB7LyogVGFiIDE6IElkZW50aWRhZCBJbnN0aXR1Y2lvbmFsICovfVxuICAgICAgICAgICAgICAgICAgICAgICAge2FjdGl2ZVRhYiA9PT0gJ2lkZW50aXR5JyAmJiAoXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJncmlkIGdyaWQtY29scy0xIGxnOmdyaWQtY29scy0zIGdhcC1sZyBhbmltYXRlLWZhZGUtaW5cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwibGc6Y29sLXNwYW4tMiBmbGV4IGZsZXgtY29sIGdhcC1sZ1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3Qgcm91bmRlZC14bCBwLWxnIHNoYWRvdy1zbSBib3JkZXIgYm9yZGVyLXN1cmZhY2UtdmFyaWFudFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9XCJmb250LWhlYWRsaW5lLW1kIHRleHQtaGVhZGxpbmUtbWQgdGV4dC1vbi1zdXJmYWNlIG1iLW1kXCI+SW5mb3JtYWNpw7NuIExlZ2FsPC9oMz5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImdyaWQgZ3JpZC1jb2xzLTEgbWQ6Z3JpZC1jb2xzLTIgZ2FwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBnYXAteHNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnRcIj5Ob21icmUgTGVnYWw8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9XCJ0ZXh0XCIgZGVmYXVsdFZhbHVlPVwiU2FsdWRJUFMgUy5BLlMuXCIgY2xhc3NOYW1lPVwidy1mdWxsIHJvdW5kZWQtbGcgYm9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3QgcHgtbWQgcHktc20gdGV4dC1vbi1zdXJmYWNlIGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeSBmb250LWJvZHktbWRcIiAvPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGZsZXgtY29sIGdhcC14c1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT1cImZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudFwiPk5JVDwvbGFiZWw+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aW5wdXQgdHlwZT1cInRleHRcIiBkZWZhdWx0VmFsdWU9XCI5MDAuMTIzLjQ1Ni03XCIgY2xhc3NOYW1lPVwidy1mdWxsIHJvdW5kZWQtbGcgYm9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3QgcHgtbWQgcHktc20gdGV4dC1vbi1zdXJmYWNlIGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeSBmb250LWJvZHktbWRcIiAvPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGZsZXgtY29sIGdhcC14cyBtZDpjb2wtc3Bhbi0yXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPVwiZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+RGlyZWNjacOzbiBQcmluY2lwYWw8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9XCJ0ZXh0XCIgZGVmYXVsdFZhbHVlPVwiQXYuIFByaW5jaXBhbCAjMTIzLTQ1LCBUb3JyZSBNw6lkaWNhXCIgY2xhc3NOYW1lPVwidy1mdWxsIHJvdW5kZWQtbGcgYm9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3QgcHgtbWQgcHktc20gdGV4dC1vbi1zdXJmYWNlIGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeSBmb250LWJvZHktbWRcIiAvPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtY29udGFpbmVyLWxvd2VzdCByb3VuZGVkLXhsIHAtbGcgc2hhZG93LXNtIGJvcmRlciBib3JkZXItc3VyZmFjZS12YXJpYW50XCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGgzIGNsYXNzTmFtZT1cImZvbnQtaGVhZGxpbmUtbWQgdGV4dC1oZWFkbGluZS1tZCB0ZXh0LW9uLXN1cmZhY2UgbWItbWRcIj5QbGFudGlsbGFzIGRlIERvY3VtZW50b3MgT2ZpY2lhbGVzPC9oMz5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgZ2FwLWxnXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBnYXAtc21cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnQgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4+RW5jYWJlemFkbyBkZSBEb2N1bWVudG88L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXByaW1hcnkgaG92ZXI6dGV4dC1wcmltYXJ5LWNvbnRhaW5lciB0ZXh0LXNtIGZvbnQtbWVkaXVtXCI+SW5zZXJ0YXIgVmFyaWFibGVzPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJib3JkZXIgYm9yZGVyLW91dGxpbmUtdmFyaWFudCByb3VuZGVkLWxnIG92ZXJmbG93LWhpZGRlblwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYmctc3VyZmFjZS1jb250YWluZXItbG93IGJvcmRlci1iIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQgcC0yIGZsZXggZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJwLTEgdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnQgaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXItaGlnaCByb3VuZGVkXCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsxOHB4XVwiPmZvcm1hdF9ib2xkPC9zcGFuPjwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInAtMSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1oaWdoIHJvdW5kZWRcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzE4cHhdXCI+Zm9ybWF0X2l0YWxpYzwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LXB4IGgtNiBiZy1vdXRsaW5lLXZhcmlhbnQgbXgtMVwiPjwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInAtMSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1oaWdoIHJvdW5kZWRcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzE4cHhdXCI+Zm9ybWF0X2FsaWduX2xlZnQ8L3NwYW4+PC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwicC0xIHRleHQtb24tc3VyZmFjZS12YXJpYW50IGhvdmVyOmJnLXN1cmZhY2UtY29udGFpbmVyLWhpZ2ggcm91bmRlZFwiPjxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1bMThweF1cIj5mb3JtYXRfYWxpZ25fY2VudGVyPC9zcGFuPjwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZXh0YXJlYSByb3dzPVwiM1wiIGNsYXNzTmFtZT1cInctZnVsbCBib3JkZXItMCBmb2N1czpyaW5nLTAgcC1tZCBmb250LWJvZHktc20gcmVzaXplLW5vbmVcIiBkZWZhdWx0VmFsdWU9XCJTSVNURU1BIERFIEdFU1RJw5NOIERFIENBTElEQUQmIzEwO3tET0NVTUVOVF9USVRMRX0gLSB7RE9DVU1FTlRfQ09ERX1cIj48L3RleHRhcmVhPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBnYXAtc21cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnQgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4+UGllIGRlIFDDoWdpbmE8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJib3JkZXIgYm9yZGVyLW91dGxpbmUtdmFyaWFudCByb3VuZGVkLWxnIG92ZXJmbG93LWhpZGRlblwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZXh0YXJlYSByb3dzPVwiMlwiIGNsYXNzTmFtZT1cInctZnVsbCBib3JkZXItMCBmb2N1czpyaW5nLTAgcC1tZCBmb250LWJvZHktc20gcmVzaXplLW5vbmUgYmctc3VyZmFjZS1jb250YWluZXItbG93ZXN0XCIgZGVmYXVsdFZhbHVlPVwiVmVyc2nDs246IHtWRVJTSU9OfSB8IEZlY2hhIGRlIEFwcm9iYWNpw7NuOiB7QVBQUk9WQUxfREFURX0mIzEwO0NvcGlhIG5vIGNvbnRyb2xhZGEgc2kgc2UgaW1wcmltZS5cIj48L3RleHRhcmVhPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwibGc6Y29sLXNwYW4tMVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3Qgcm91bmRlZC14bCBwLWxnIHNoYWRvdy1zbSBib3JkZXIgYm9yZGVyLXN1cmZhY2UtdmFyaWFudCBoLWZ1bGxcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPVwiZm9udC1oZWFkbGluZS1tZCB0ZXh0LWhlYWRsaW5lLW1kIHRleHQtb24tc3VyZmFjZSBtYi1tZFwiPkxvZ290aXBvIEluc3RpdHVjaW9uYWw8L2gzPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgcC14bCBib3JkZXItMiBib3JkZXItZGFzaGVkIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQgcm91bmRlZC14bCBiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3cgaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXIgdHJhbnNpdGlvbi1jb2xvcnMgY3Vyc29yLXBvaW50ZXIgZ3JvdXBcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGltZyBzcmM9XCJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYWlkYS9BUDFXUkxzY3JRejB5NDJ0THluRS1Kc0ZoMXlnWjJ4VVJvVDd2TWZqWkMyQVZrY0tkZ00yWGdXTHZlUjN2cXZRNmxQV3MyUmxPVDlJbEhDbWhmejQ4ZHZwYXdfN2N4X09ReVJyR1hDdkQ0cTZNTmJRbTJ5SjRwWFFtdFlsaVJtUElwZzNSZVdfVGdyZ050QTdoT2JQNHE4bzdnSlVHTHpRTXdKUW1uMjNxbFAwbFExMThEQ1Y0RHl0c3JxbS1MQTNZOV9iUXBJNUh4ZzJZN3JLR181MWlrUm9TMVFjZWpPQk5YSGVkR0g3eEZIRGo0d2VKRHQ5WTAtZVBpS0NTWFdRXCIgYWx0PVwiU2FsdWRJUFMgTG9nbyBQcmV2aWV3XCIgY2xhc3NOYW1lPVwiaC0xNiB3LWF1dG8gb2JqZWN0LWNvbnRhaW4gbWItbGcgb3BhY2l0eS04MCBncm91cC1ob3ZlcjpvcGFjaXR5LTEwMCB0cmFuc2l0aW9uLW9wYWNpdHlcIiAvPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIHRleHQtY2VudGVyIGdhcC14c1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LW91dGxpbmUgdGV4dC1bMzJweF1cIj5jbG91ZF91cGxvYWQ8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlXCI+QXJyYXN0cmFyIG51ZXZvIGxvZ28gbyBoYWNlciBjbGljPC9wPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwiZm9udC1ib2R5LXNtIHRleHQtYm9keS1zbSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudFwiPlBORyBvIFNWRywgbcOheGltbyAyTUIuPGJyLz5Gb25kbyB0cmFuc3BhcmVudGUgcmVjb21lbmRhZG8uPC9wPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgKX1cblxuICAgICAgICAgICAgICAgICAgICAgICAgey8qIFRhYiAyOiBQYXJhbWV0cml6YWNpw7NuICovfVxuICAgICAgICAgICAgICAgICAgICAgICAge2FjdGl2ZVRhYiA9PT0gJ3BhcmFtZXRlcnMnICYmIChcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtY29udGFpbmVyLWxvd2VzdCByb3VuZGVkLXhsIHNoYWRvdy1zbSBib3JkZXIgYm9yZGVyLXN1cmZhY2UtdmFyaWFudCBvdmVyZmxvdy1oaWRkZW4gYW5pbWF0ZS1mYWRlLWluIGZsZXggZmxleC1jb2wgaC1mdWxsIG1pbi1oLVs1MDBweF1cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJwLWxnIGJvcmRlci1iIGJvcmRlci1zdXJmYWNlLXZhcmlhbnQgZmxleCBqdXN0aWZ5LWJldHdlZW4gaXRlbXMtY2VudGVyIGJnLXN1cmZhY2UtY29udGFpbmVyLWxvd2VzdFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPVwiZm9udC1oZWFkbGluZS1tZCB0ZXh0LWhlYWRsaW5lLW1kIHRleHQtb24tc3VyZmFjZVwiPk5vbWVuY2xhdHVyYSBEb2N1bWVudGFsPC9oMz5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJmb250LWJvZHktc20gdGV4dC1ib2R5LXNtIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+R2VzdGnDs24gZGUgcHJlZmlqb3MgeSBjb25zZWN1dGl2b3MgcGFyYSBsYSBjb2RpZmljYWNpw7NuIGF1dG9tw6F0aWNhLjwvcD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiBweC1tZCBweS1zbSByb3VuZGVkLWxnIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCBiZy1zZWNvbmRhcnktY29udGFpbmVyIHRleHQtb24tc2Vjb25kYXJ5LWNvbnRhaW5lciBob3ZlcjpiZy1zZWNvbmRhcnktY29udGFpbmVyLzgwIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZFwiPmFkZDwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBOdWV2YSBTaWdsYVxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92ZXJmbG93LXgtYXV0b1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRhYmxlIGNsYXNzTmFtZT1cInctZnVsbCB0ZXh0LWxlZnQgYm9yZGVyLWNvbGxhcHNlXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRoZWFkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiYmctc3VyZmFjZS1jb250YWluZXItbG93IGJvcmRlci1iIGJvcmRlci1vdXRsaW5lLXZhcmlhbnRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBmb250LXNlbWlib2xkXCI+U2lnbGE8L3RoPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRoIGNsYXNzTmFtZT1cInAtbWQgZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZS12YXJpYW50IGZvbnQtc2VtaWJvbGRcIj5TaWduaWZpY2FkbyAoVGlwbyBkZSBEb2N1bWVudG8pPC90aD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBmb250LXNlbWlib2xkXCI+Q29uc2VjdXRpdm8gQWN0dWFsPC90aD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBmb250LXNlbWlib2xkIHctMjRcIj5BY2Npb25lczwvdGg+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90aGVhZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGJvZHkgY2xhc3NOYW1lPVwiZGl2aWRlLXkgZGl2aWRlLXN1cmZhY2UtdmFyaWFudFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXItbG93LzUwIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZCBmb250LWNvZGUtc20gdGV4dC1jb2RlLXNtIHRleHQtb24tc3VyZmFjZVwiPjxzcGFuIGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtdmFyaWFudCBweC0yIHB5LTEgcm91bmRlZFwiPlBPRTwvc3Bhbj48L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWQgZm9udC1ib2R5LW1kIHRleHQtYm9keS1tZCB0ZXh0LW9uLXN1cmZhY2VcIj5Qcm9jZWRpbWllbnRvIE9wZXJhdGl2byBFc3TDoW5kYXI8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWQgZm9udC1jb2RlLXNtIHRleHQtY29kZS1zbSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudFwiPjAwNDU8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXNlY29uZGFyeSBob3Zlcjp0ZXh0LXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnNcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzIwcHhdXCI+ZWRpdDwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXNlY29uZGFyeSBob3Zlcjp0ZXh0LWVycm9yIHRyYW5zaXRpb24tY29sb3JzXCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsyMHB4XVwiPmRlbGV0ZTwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ciBjbGFzc05hbWU9XCJob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3cvNTAgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtY29kZS1zbSB0ZXh0LWNvZGUtc20gdGV4dC1vbi1zdXJmYWNlXCI+PHNwYW4gY2xhc3NOYW1lPVwiYmctc3VyZmFjZS12YXJpYW50IHB4LTIgcHktMSByb3VuZGVkXCI+TU5MPC9zcGFuPjwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZCBmb250LWJvZHktbWQgdGV4dC1ib2R5LW1kIHRleHQtb24tc3VyZmFjZVwiPk1hbnVhbCBJbnN0aXR1Y2lvbmFsPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtY29kZS1zbSB0ZXh0LWNvZGUtc20gdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnRcIj4wMDEyPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGdhcC0yXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwidGV4dC1zZWNvbmRhcnkgaG92ZXI6dGV4dC1wcmltYXJ5IHRyYW5zaXRpb24tY29sb3JzXCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsyMHB4XVwiPmVkaXQ8L3NwYW4+PC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwidGV4dC1zZWNvbmRhcnkgaG92ZXI6dGV4dC1lcnJvciB0cmFuc2l0aW9uLWNvbG9yc1wiPjxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1bMjBweF1cIj5kZWxldGU8L3NwYW4+PC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXItbG93LzUwIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZCBmb250LWNvZGUtc20gdGV4dC1jb2RlLXNtIHRleHQtb24tc3VyZmFjZVwiPjxzcGFuIGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtdmFyaWFudCBweC0yIHB5LTEgcm91bmRlZFwiPkdJQTwvc3Bhbj48L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWQgZm9udC1ib2R5LW1kIHRleHQtYm9keS1tZCB0ZXh0LW9uLXN1cmZhY2VcIj5HdcOtYSBkZSBQcsOhY3RpY2EgQ2zDrW5pY2E8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWQgZm9udC1jb2RlLXNtIHRleHQtY29kZS1zbSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudFwiPjAxMjg8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXNlY29uZGFyeSBob3Zlcjp0ZXh0LXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnNcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzIwcHhdXCI+ZWRpdDwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXNlY29uZGFyeSBob3Zlcjp0ZXh0LWVycm9yIHRyYW5zaXRpb24tY29sb3JzXCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsyMHB4XVwiPmRlbGV0ZTwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ciBjbGFzc05hbWU9XCJob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3cvNTAgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtY29kZS1zbSB0ZXh0LWNvZGUtc20gdGV4dC1vbi1zdXJmYWNlXCI+PHNwYW4gY2xhc3NOYW1lPVwiYmctc3VyZmFjZS12YXJpYW50IHB4LTIgcHktMSByb3VuZGVkXCI+RlJNPC9zcGFuPjwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZCBmb250LWJvZHktbWQgdGV4dC1ib2R5LW1kIHRleHQtb24tc3VyZmFjZVwiPkZvcm1hdG8gLyBSZWdpc3RybzwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZCBmb250LWNvZGUtc20gdGV4dC1jb2RlLXNtIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+MDU0MTwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBnYXAtMlwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRleHQtc2Vjb25kYXJ5IGhvdmVyOnRleHQtcHJpbWFyeSB0cmFuc2l0aW9uLWNvbG9yc1wiPjxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1bMjBweF1cIj5lZGl0PC9zcGFuPjwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRleHQtc2Vjb25kYXJ5IGhvdmVyOnRleHQtZXJyb3IgdHJhbnNpdGlvbi1jb2xvcnNcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzIwcHhdXCI+ZGVsZXRlPC9zcGFuPjwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90cj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3Rib2R5PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90YWJsZT5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICApfVxuXG4gICAgICAgICAgICAgICAgICAgICAgICB7LyogVGFiIDM6IE1hY3JvcHJvY2Vzb3MgKi99XG4gICAgICAgICAgICAgICAgICAgICAgICB7YWN0aXZlVGFiID09PSAncHJvY2Vzc2VzJyAmJiAoXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3Qgcm91bmRlZC14bCBzaGFkb3ctc20gYm9yZGVyIGJvcmRlci1zdXJmYWNlLXZhcmlhbnQgcC1sZyBhbmltYXRlLWZhZGUtaW5cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktYmV0d2VlbiBpdGVtcy1jZW50ZXIgbWItbGdcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGgzIGNsYXNzTmFtZT1cImZvbnQtaGVhZGxpbmUtbWQgdGV4dC1oZWFkbGluZS1tZCB0ZXh0LW9uLXN1cmZhY2VcIj5Fc3RydWN0dXJhIGRlIFNlcnZpY2lvcyB5IFByb2Nlc29zPC9oMz5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJmb250LWJvZHktc20gdGV4dC1ib2R5LXNtIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+RGVmaW5hIGxhcyDDoXJlYXMgeSBhc2lnbmUgcmVzcG9uc2FibGVzIGRlIGNhbGlkYWQgcGFyYSBjYWRhIG1hY3JvcHJvY2Vzby48L3A+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgcHgtbWQgcHktc20gcm91bmRlZC1sZyBmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgYm9yZGVyIGJvcmRlci1vdXRsaW5lIHRleHQtb24tc3VyZmFjZSBob3ZlcjpiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3cgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkXCI+YWRkX2J1c2luZXNzPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIEHDsWFkaXIgUHJvY2Vzb1xuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZ3JpZCBncmlkLWNvbHMtMSBtZDpncmlkLWNvbHMtMiBsZzpncmlkLWNvbHMtMyBnYXAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsvKiBDYXJkIDEgKi99XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImJvcmRlciBib3JkZXItb3V0bGluZS12YXJpYW50IHJvdW5kZWQteGwgcC1tZCBiZy1zdXJmYWNlIGhvdmVyOnNoYWRvdy1zbSB0cmFuc2l0aW9uLXNoYWRvdyByZWxhdGl2ZSBvdmVyZmxvdy1oaWRkZW4gZ3JvdXBcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImFic29sdXRlIHRvcC0wIGxlZnQtMCB3LTEgaC1mdWxsIGJnLXByaW1hcnlcIj48L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXgganVzdGlmeS1iZXR3ZWVuIGl0ZW1zLXN0YXJ0IG1iLXNtXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidy04IGgtOCByb3VuZGVkLWZ1bGwgYmctcHJpbWFyeS1jb250YWluZXIvMjAgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgdGV4dC1wcmltYXJ5XCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsxOHB4XVwiPnZhY2NpbmVzPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDQgY2xhc3NOYW1lPVwiZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZSBmb250LWJvbGRcIj5GYXJtYWNpYSBIb3NwaXRhbGFyaWE8L2g0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBvcGFjaXR5LTAgZ3JvdXAtaG92ZXI6b3BhY2l0eS0xMDAgdHJhbnNpdGlvbi1vcGFjaXR5XCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsxOHB4XVwiPm1vcmVfdmVydDwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm10LW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJmb250LWJvZHktc20gdGV4dC1ib2R5LXNtIHRleHQtb24tc3VyZmFjZS12YXJpYW50IGJsb2NrIG1iLTFcIj5SZXNwb25zYWJsZSBkZSBDYWxpZGFkPC9sYWJlbD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1zbSBib3JkZXItb3V0bGluZS12YXJpYW50IHJvdW5kZWQtbWQgYmctc3VyZmFjZS1jb250YWluZXItbG93ZXN0IHB5LTEuNSBmb2N1czpyaW5nLXByaW1hcnkgZm9jdXM6Ym9yZGVyLXByaW1hcnlcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+RHIuIFJvYmVydG8gU8OhbmNoZXo8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+RHJhLiBNYXJpYSBMw7NwZXo8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgey8qIENhcmQgMiAqL31cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYm9yZGVyIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQgcm91bmRlZC14bCBwLW1kIGJnLXN1cmZhY2UgaG92ZXI6c2hhZG93LXNtIHRyYW5zaXRpb24tc2hhZG93IHJlbGF0aXZlIG92ZXJmbG93LWhpZGRlbiBncm91cFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYWJzb2x1dGUgdG9wLTAgbGVmdC0wIHctMSBoLWZ1bGwgYmctdGVydGlhcnlcIj48L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXgganVzdGlmeS1iZXR3ZWVuIGl0ZW1zLXN0YXJ0IG1iLXNtXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidy04IGgtOCByb3VuZGVkLWZ1bGwgYmctdGVydGlhcnkvMTAgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgdGV4dC10ZXJ0aWFyeVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1bMThweF1cIj5iaW90ZWNoPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDQgY2xhc3NOYW1lPVwiZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZSBmb250LWJvbGRcIj5MYWJvcmF0b3JpbyBDbMOtbmljbzwvaDQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRleHQtb24tc3VyZmFjZS12YXJpYW50IG9wYWNpdHktMCBncm91cC1ob3ZlcjpvcGFjaXR5LTEwMCB0cmFuc2l0aW9uLW9wYWNpdHlcIj48c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzE4cHhdXCI+bW9yZV92ZXJ0PC9zcGFuPjwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwibXQtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT1cImZvbnQtYm9keS1zbSB0ZXh0LWJvZHktc20gdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnQgYmxvY2sgbWItMVwiPlJlc3BvbnNhYmxlIGRlIENhbGlkYWQ8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c2VsZWN0IGNsYXNzTmFtZT1cInctZnVsbCB0ZXh0LXNtIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQgcm91bmRlZC1tZCBiZy1zdXJmYWNlLWNvbnRhaW5lci1sb3dlc3QgcHktMS41IGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5EcmEuIEVsZW5hIEfDs21lejwvb3B0aW9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5MaWMuIENhcmxvcyBSdWl6PC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc2VsZWN0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsvKiBDYXJkIDMgKi99XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImJvcmRlciBib3JkZXItb3V0bGluZS12YXJpYW50IHJvdW5kZWQteGwgcC1tZCBiZy1zdXJmYWNlIGhvdmVyOnNoYWRvdy1zbSB0cmFuc2l0aW9uLXNoYWRvdyByZWxhdGl2ZSBvdmVyZmxvdy1oaWRkZW4gZ3JvdXBcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImFic29sdXRlIHRvcC0wIGxlZnQtMCB3LTEgaC1mdWxsIGJnLXNlY29uZGFyeVwiPjwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBqdXN0aWZ5LWJldHdlZW4gaXRlbXMtc3RhcnQgbWItc21cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMlwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3LTggaC04IHJvdW5kZWQtZnVsbCBiZy1zZWNvbmRhcnkvMTAgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgdGV4dC1zZWNvbmRhcnlcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzE4cHhdXCI+c3RldGhvc2NvcGU8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxoNCBjbGFzc05hbWU9XCJmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlIGZvbnQtYm9sZFwiPkNvbnN1bHRhIEV4dGVybmE8L2g0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBvcGFjaXR5LTAgZ3JvdXAtaG92ZXI6b3BhY2l0eS0xMDAgdHJhbnNpdGlvbi1vcGFjaXR5XCI+PHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LVsxOHB4XVwiPm1vcmVfdmVydDwvc3Bhbj48L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm10LW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9XCJmb250LWJvZHktc20gdGV4dC1ib2R5LXNtIHRleHQtb24tc3VyZmFjZS12YXJpYW50IGJsb2NrIG1iLTFcIj5SZXNwb25zYWJsZSBkZSBDYWxpZGFkPC9sYWJlbD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1zbSBib3JkZXItb3V0bGluZS12YXJpYW50IHJvdW5kZWQtbWQgYmctc3VyZmFjZS1jb250YWluZXItbG93ZXN0IHB5LTEuNSBmb2N1czpyaW5nLXByaW1hcnkgZm9jdXM6Ym9yZGVyLXByaW1hcnlcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+RHIuIEFuZHLDqXMgUGluZWRhPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8b3B0aW9uPkRyYS4gU29maWEgTWVuZGV6PC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc2VsZWN0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsvKiBDYXJkIDQgLSBBZGQgTmV3ICovfVxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJib3JkZXItMiBib3JkZXItZGFzaGVkIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQgcm91bmRlZC14bCBwLW1kIGJnLXN1cmZhY2UtY29udGFpbmVyLWxvdyBmbGV4IGZsZXgtY29sIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBtaW4taC1bMTQwcHhdIGN1cnNvci1wb2ludGVyIGhvdmVyOmJnLXN1cmZhY2UtY29udGFpbmVyIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LW91dGxpbmUgdGV4dC1bMzJweF0gbWItMlwiPmFkZF9jaXJjbGU8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZS12YXJpYW50XCI+TnVldm8gTWFjcm9wcm9jZXNvPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgKX1cblxuICAgICAgICAgICAgICAgICAgICAgICAgey8qIFRhYiA0OiBNYXRyaXogZGUgRW5ydXRhbWllbnRvICovfVxuICAgICAgICAgICAgICAgICAgICAgICAge2FjdGl2ZVRhYiA9PT0gJ3JvdXRpbmcnICYmIChcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtY29udGFpbmVyLWxvd2VzdCByb3VuZGVkLXhsIHNoYWRvdy1zbSBib3JkZXIgYm9yZGVyLXN1cmZhY2UtdmFyaWFudCBvdmVyZmxvdy1oaWRkZW4gYW5pbWF0ZS1mYWRlLWluIGZsZXggZmxleC1jb2xcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJwLWxnIGJvcmRlci1iIGJvcmRlci1zdXJmYWNlLXZhcmlhbnQgYmctc3VyZmFjZS1jb250YWluZXItbG93ZXN0XCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPVwiZm9udC1oZWFkbGluZS1tZCB0ZXh0LWhlYWRsaW5lLW1kIHRleHQtb24tc3VyZmFjZVwiPk1hdHJpeiBkZSBGbHVqb3MgZGUgQXByb2JhY2nDs248L2gzPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwiZm9udC1ib2R5LXNtIHRleHQtYm9keS1zbSB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBtdC0xXCI+Q29uZmlndXJlIHF1acOpbiByZXZpc2EgeSBxdWnDqW4gYXBydWViYSBkb2N1bWVudGFsbWVudGUgc2Vnw7puIGVsIG9yaWdlbiB5IHRpcG8gZGUgZG9jdW1lbnRvLjwvcD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJtdC1tZCBmbGV4IGdhcC1zbVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicmVsYXRpdmUgZmxleC0xIG1heC13LXhzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgYWJzb2x1dGUgbGVmdC0zIHRvcC0xLzIgLXRyYW5zbGF0ZS15LTEvMiB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCB0ZXh0LVsyMHB4XVwiPmZpbHRlcl9saXN0PC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c2VsZWN0IGNsYXNzTmFtZT1cInctZnVsbCBwbC0xMCBwci04IHB5LTIgYm9yZGVyLW91dGxpbmUtdmFyaWFudCByb3VuZGVkLWxnIGJnLXN1cmZhY2UgZm9udC1ib2R5LXNtIGZvY3VzOnJpbmctcHJpbWFyeVwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5Ub2RvcyBsb3MgUHJvY2Vzb3M8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+RmFybWFjaWEgSG9zcGl0YWxhcmlhPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8b3B0aW9uPkxhYm9yYXRvcmlvIENsw61uaWNvPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc2VsZWN0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdmVyZmxvdy14LWF1dG9cIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0YWJsZSBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1sZWZ0IGJvcmRlci1jb2xsYXBzZSBtaW4tdy1bODAwcHhdXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRoZWFkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiYmctc3VyZmFjZS1jb250YWluZXItbG93IGJvcmRlci1iIGJvcmRlci1vdXRsaW5lLXZhcmlhbnRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBmb250LXNlbWlib2xkIHctMS80XCI+T3JpZ2VuIChQcm9jZXNvKTwvdGg+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGggY2xhc3NOYW1lPVwicC1tZCBmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdGV4dC1vbi1zdXJmYWNlLXZhcmlhbnQgZm9udC1zZW1pYm9sZCB3LTEvNFwiPlRpcG8gZGUgRG9jdW1lbnRvPC90aD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0aCBjbGFzc05hbWU9XCJwLW1kIGZvbnQtbGFiZWwtbWQgdGV4dC1sYWJlbC1tZCB0ZXh0LW9uLXN1cmZhY2UtdmFyaWFudCBmb250LXNlbWlib2xkIHctMS80XCI+UmV2aXNvciBEZXNpZ25hZG88L3RoPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRoIGNsYXNzTmFtZT1cInAtbWQgZm9udC1sYWJlbC1tZCB0ZXh0LWxhYmVsLW1kIHRleHQtb24tc3VyZmFjZS12YXJpYW50IGZvbnQtc2VtaWJvbGQgdy0xLzRcIj5BcHJvYmFkb3IgRmluYWw8L3RoPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGhlYWQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRib2R5IGNsYXNzTmFtZT1cImRpdmlkZS15IGRpdmlkZS1zdXJmYWNlLXZhcmlhbnRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRyIGNsYXNzTmFtZT1cImhvdmVyOmJnLXN1cmZhY2UtY29udGFpbmVyLWxvdy8zMCB0cmFuc2l0aW9uLWNvbG9yc1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaXRlbXMtY2VudGVyIGdhcC0yXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm1hdGVyaWFsLXN5bWJvbHMtb3V0bGluZWQgdGV4dC1wcmltYXJ5IHRleHQtWzE4cHhdXCI+dmFjY2luZXM8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImZvbnQtYm9keS1tZCB0ZXh0LWJvZHktbWQgdGV4dC1vbi1zdXJmYWNlXCI+RmFybWFjaWEgSG9zcGl0YWxhcmlhPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiYmctc3VyZmFjZS12YXJpYW50IHB4LTIgcHktMSByb3VuZGVkIHRleHQteHMgZm9udC1tZWRpdW0gYm9yZGVyIGJvcmRlci1vdXRsaW5lLXZhcmlhbnQvMzBcIj5QT0UgKFByb2NlZGltaWVudG8pPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1zbSBib3JkZXItdHJhbnNwYXJlbnQgaG92ZXI6Ym9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy10cmFuc3BhcmVudCBob3ZlcjpiZy1zdXJmYWNlIHJvdW5kZWQtbWQgcHktMSBmb2N1czpyaW5nLXByaW1hcnkgZm9jdXM6Ym9yZGVyLXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5SZXNwb25zYWJsZSBDYWxpZGFkICjDgXJlYSk8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5Db21pdMOpIFTDqWNuaWNvPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+SmVmZSBkZSDDgXJlYTwvb3B0aW9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc2VsZWN0PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1zbSBib3JkZXItdHJhbnNwYXJlbnQgaG92ZXI6Ym9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy10cmFuc3BhcmVudCBob3ZlcjpiZy1zdXJmYWNlIHJvdW5kZWQtbWQgcHktMSBmb2N1czpyaW5nLXByaW1hcnkgZm9jdXM6Ym9yZGVyLXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5EaXJlY2Npw7NuIE3DqWRpY2E8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5HZXJlbmNpYSBHZW5lcmFsPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+Q29taXTDqSBkZSBDYWxpZGFkPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXItbG93LzMwIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LXByaW1hcnkgdGV4dC1bMThweF1cIj52YWNjaW5lczwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZm9udC1ib2R5LW1kIHRleHQtYm9keS1tZCB0ZXh0LW9uLXN1cmZhY2VcIj5GYXJtYWNpYSBIb3NwaXRhbGFyaWE8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJiZy1zdXJmYWNlLXZhcmlhbnQgcHgtMiBweS0xIHJvdW5kZWQgdGV4dC14cyBmb250LW1lZGl1bSBib3JkZXIgYm9yZGVyLW91dGxpbmUtdmFyaWFudC8zMFwiPkZSTSAoRm9ybWF0byk8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c2VsZWN0IGNsYXNzTmFtZT1cInctZnVsbCB0ZXh0LXNtIGJvcmRlci10cmFuc3BhcmVudCBob3Zlcjpib3JkZXItb3V0bGluZS12YXJpYW50IGJnLXRyYW5zcGFyZW50IGhvdmVyOmJnLXN1cmZhY2Ugcm91bmRlZC1tZCBweS0xIGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeSB0cmFuc2l0aW9uLWNvbG9yc1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8b3B0aW9uPkplZmUgZGUgw4FyZWE8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5SZXNwb25zYWJsZSBDYWxpZGFkICjDgXJlYSk8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3NlbGVjdD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzZWxlY3QgY2xhc3NOYW1lPVwidy1mdWxsIHRleHQtc20gYm9yZGVyLXRyYW5zcGFyZW50IGhvdmVyOmJvcmRlci1vdXRsaW5lLXZhcmlhbnQgYmctdHJhbnNwYXJlbnQgaG92ZXI6Ymctc3VyZmFjZSByb3VuZGVkLW1kIHB5LTEgZm9jdXM6cmluZy1wcmltYXJ5IGZvY3VzOmJvcmRlci1wcmltYXJ5IHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+UmVzcG9uc2FibGUgQ2FsaWRhZCAow4FyZWEpPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+RGlyZWNjacOzbiBNw6lkaWNhPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dHIgY2xhc3NOYW1lPVwiaG92ZXI6Ymctc3VyZmFjZS1jb250YWluZXItbG93LzMwIHRyYW5zaXRpb24tY29sb3JzXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibWF0ZXJpYWwtc3ltYm9scy1vdXRsaW5lZCB0ZXh0LXRlcnRpYXJ5IHRleHQtWzE4cHhdXCI+YmlvdGVjaDwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZm9udC1ib2R5LW1kIHRleHQtYm9keS1tZCB0ZXh0LW9uLXN1cmZhY2VcIj5MYWJvcmF0b3JpbyBDbMOtbmljbzwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPVwicC1tZFwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImJnLXN1cmZhY2UtdmFyaWFudCBweC0yIHB5LTEgcm91bmRlZCB0ZXh0LXhzIGZvbnQtbWVkaXVtIGJvcmRlciBib3JkZXItb3V0bGluZS12YXJpYW50LzMwXCI+TU5MIChNYW51YWwpPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90ZD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9XCJwLW1kXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9XCJ3LWZ1bGwgdGV4dC1zbSBib3JkZXItdHJhbnNwYXJlbnQgaG92ZXI6Ym9yZGVyLW91dGxpbmUtdmFyaWFudCBiZy10cmFuc3BhcmVudCBob3ZlcjpiZy1zdXJmYWNlIHJvdW5kZWQtbWQgcHktMSBmb2N1czpyaW5nLXByaW1hcnkgZm9jdXM6Ym9yZGVyLXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnNcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5Db21pdMOpIFTDqWNuaWNvPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24+UmVzcG9uc2FibGUgQ2FsaWRhZCAow4FyZWEpPC9vcHRpb24+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3RkPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT1cInAtbWRcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c2VsZWN0IGNsYXNzTmFtZT1cInctZnVsbCB0ZXh0LXNtIGJvcmRlci10cmFuc3BhcmVudCBob3Zlcjpib3JkZXItb3V0bGluZS12YXJpYW50IGJnLXRyYW5zcGFyZW50IGhvdmVyOmJnLXN1cmZhY2Ugcm91bmRlZC1tZCBweS0xIGZvY3VzOnJpbmctcHJpbWFyeSBmb2N1czpib3JkZXItcHJpbWFyeSB0cmFuc2l0aW9uLWNvbG9yc1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8b3B0aW9uPkdlcmVuY2lhIEdlbmVyYWw8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbj5EaXJlY2Npw7NuIE3DqWRpY2E8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3NlbGVjdD5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdHI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC90Ym9keT5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvdGFibGU+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInAtc20gYmctc3VyZmFjZS1jb250YWluZXItbG93ZXN0IGJvcmRlci10IGJvcmRlci1zdXJmYWNlLXZhcmlhbnQgZmxleCBqdXN0aWZ5LWNlbnRlclwiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0ZXh0LXByaW1hcnkgaG92ZXI6YmctcHJpbWFyeS1jb250YWluZXIvMTAgcHgtbWQgcHktc20gcm91bmRlZC1sZyBmb250LWxhYmVsLW1kIHRleHQtbGFiZWwtbWQgdHJhbnNpdGlvbi1jb2xvcnMgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJtYXRlcmlhbC1zeW1ib2xzLW91dGxpbmVkIHRleHQtWzE4cHhdXCI+YWRkPC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIEHDsWFkaXIgUmVnbGEgZGUgRW5ydXRhbWllbnRvXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICApfVxuXG4gICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgKTtcbiAgICAgICAgfTtcblxuICAgICAgICBjb25zdCByb290ID0gUmVhY3RET00uY3JlYXRlUm9vdChkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncm9vdCcpKTtcbiAgICAgICAgcm9vdC5yZW5kZXIoPENvbmZpZ1NldHRpbmdzQXBwIC8+KTtcbiAgICAiXX0=</script></head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-sidebar-width bg-primary dark:bg-on-primary-fixed-variant shadow-xl z-50">
+<!-- Header -->
+<div class="px-lg py-xl flex flex-col items-center border-b border-primary-fixed/10">
+<img alt="Medical Facility Logo" class="w-48 h-auto mb-sm object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ">
+<h1 class="font-headline-md text-headline-md text-surface-container-lowest text-center w-full truncate mt-md">Gestor Documental</h1>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim text-center w-full truncate">IPS Administration</p>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 overflow-y-auto sidebar-scroll py-lg px-sm flex flex-col gap-1">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">note_add</span>
+<span class="font-label-md text-label-md">Document Creation</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-md text-label-md">Review</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Approval</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Master List</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-md text-label-md">Change Control</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">content_copy</span>
+<span class="font-label-md text-label-md">Controlled Copies</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">cancel_presentation</span>
+<span class="font-label-md text-label-md">Obsolete Documents</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-label-md text-label-md">External Documents</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-md text-label-md">Radiopharmacy/BPER</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Audits &amp; Reports</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">group_add</span>
+<span class="font-label-md text-label-md">Users &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts &amp; Notifications</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Traceability/Log</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-tertiary-fixed font-bold border-l-4 border-tertiary-fixed bg-primary-container/20 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined filled" style="font-variation-settings: &quot;FILL&quot; 1;">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</div>
+<!-- Footer Actions -->
+<div class="p-lg border-t border-primary-fixed/10 flex flex-col gap-2">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] flex flex-col min-h-screen bg-background relative overflow-x-hidden">
+<!-- Top App Bar - Mobile Only Navigation Trigger & Actions -->
+<header class="md:hidden flex justify-between items-center w-full px-lg h-16 bg-surface shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<img alt="Brand Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ">
+</div>
+<div class="flex items-center gap-xs">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Page Content Wrapper -->
+<div class="flex-1 w-full max-w-[1440px] mx-auto p-md md:p-xl flex flex-col gap-lg pb-xxl" id="root"><div class="w-full h-full flex flex-col gap-lg animate-fade-in"><div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-md"><div><h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Configuración Global del Sistema</h2><p class="font-body-lg text-body-lg text-on-surface-variant">Administración y parametrización institucional de SaludIPS.</p></div><div class="flex items-center gap-sm"><button class="flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]">history</span>Historial de Cambios</button><button class="flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-primary/90 shadow-sm transition-colors"><span class="material-symbols-outlined text-[20px]">save</span>Guardar Cambios</button></div></div><div class="w-full border-b border-surface-variant mb-md overflow-x-auto no-scrollbar"><div class="flex min-w-max gap-xl px-2"><button class="flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap border-primary text-primary"><span class="material-symbols-outlined text-[20px] filled">corporate_fare</span>Identidad Institucional</button><button class="flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant"><span class="material-symbols-outlined text-[20px]">tune</span>Parametrización</button><button class="flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant"><span class="material-symbols-outlined text-[20px]">account_tree</span>Macroprocesos</button><button class="flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant"><span class="material-symbols-outlined text-[20px]">route</span>Matriz de Enrutamiento</button></div></div><div class="flex-1 w-full relative"><div class="grid grid-cols-1 lg:grid-cols-3 gap-lg animate-fade-in"><div class="lg:col-span-2 flex flex-col gap-lg"><div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant"><h3 class="font-headline-md text-headline-md text-on-surface mb-md">Información Legal</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-md"><div class="flex flex-col gap-xs"><label class="font-label-md text-label-md text-on-surface-variant">Nombre Legal</label><input type="text" class="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" value="SaludIPS S.A.S."></div><div class="flex flex-col gap-xs"><label class="font-label-md text-label-md text-on-surface-variant">NIT</label><input type="text" class="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" value="900.123.456-7"></div><div class="flex flex-col gap-xs md:col-span-2"><label class="font-label-md text-label-md text-on-surface-variant">Dirección Principal</label><input type="text" class="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" value="Av. Principal #123-45, Torre Médica"></div></div></div><div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant"><h3 class="font-headline-md text-headline-md text-on-surface mb-md">Plantillas de Documentos Oficiales</h3><div class="flex flex-col gap-lg"><div class="flex flex-col gap-sm"><label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between"><span class="">Encabezado de Documento</span><button class="text-primary hover:text-primary-container text-sm font-medium">Insertar Variables</button></label><div class="border border-outline-variant rounded-lg overflow-hidden"><div class="bg-surface-container-low border-b border-outline-variant p-2 flex gap-2"><button class="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">format_bold</span></button><button class="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">format_italic</span></button><div class="w-px h-6 bg-outline-variant mx-1"></div><button class="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">format_align_left</span></button><button class="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-[18px]">format_align_center</span></button></div><textarea rows="3" class="w-full border-0 focus:ring-0 p-md font-body-sm resize-none">SISTEMA DE GESTIÓN DE CALIDAD
+{DOCUMENT_TITLE} - {DOCUMENT_CODE}</textarea></div></div><div class="flex flex-col gap-sm"><label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between"></label><div class="border border-outline-variant rounded-lg overflow-hidden"></div></div></div></div></div><div class="lg:col-span-1"><div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant h-full"><h3 class="font-headline-md text-headline-md text-on-surface mb-md">Logotipo Institucional</h3><div class="flex flex-col items-center justify-center p-xl border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group"><img src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ" alt="SaludIPS Logo Preview" class="h-16 w-auto object-contain mb-lg opacity-80 group-hover:opacity-100 transition-opacity"><div class="flex flex-col items-center text-center gap-xs"><span class="material-symbols-outlined text-outline text-[32px]">cloud_upload</span><p class="font-label-md text-label-md text-on-surface">Arrastrar nuevo logo o hacer clic</p><p class="font-body-sm text-body-sm text-on-surface-variant">PNG o SVG, máximo 2MB.<br>Fondo transparente recomendado.</p></div></div></div></div></div></div></div></div>
+</main>
+<script type="text/babel">
+        const { useState } = React;
+
+        const ConfigSettingsApp = () => {
+            const [activeTab, setActiveTab] = useState('identity');
+
+            const tabs = [
+                { id: 'identity', label: 'Identidad Institucional', icon: 'corporate_fare' },
+                { id: 'parameters', label: 'Parametrización', icon: 'tune' },
+                { id: 'processes', label: 'Macroprocesos', icon: 'account_tree' },
+                { id: 'routing', label: 'Matriz de Enrutamiento', icon: 'route' }
+            ];
+
+            return (
+                <div className="w-full h-full flex flex-col gap-lg animate-fade-in">
+                    
+                    {/* Header Section */}
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-md mb-md">
+                        <div>
+                            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Configuración Global del Sistema</h2>
+                            <p className="font-body-lg text-body-lg text-on-surface-variant">Administración y parametrización institucional de SaludIPS.</p>
+                        </div>
+                        <div className="flex items-center gap-sm">
+                            <button className="flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors">
+                                <span className="material-symbols-outlined text-[20px]">history</span>
+                                Historial de Cambios
+                            </button>
+                            <button className="flex items-center justify-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md bg-primary text-on-primary hover:bg-primary/90 shadow-sm transition-colors">
+                                <span className="material-symbols-outlined text-[20px]">save</span>
+                                Guardar Cambios
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Navigation Tabs */}
+                    <div className="w-full border-b border-surface-variant mb-md overflow-x-auto no-scrollbar">
+                        <div className="flex min-w-max gap-xl px-2">
+                            {tabs.map((tab) => (
+                                <button
+                                    key={tab.id}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`flex items-center gap-2 pb-sm pt-xs border-b-2 transition-all duration-200 font-label-md text-label-md whitespace-nowrap ${
+                                        activeTab === tab.id 
+                                        ? 'border-primary text-primary' 
+                                        : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant'
+                                    }`}
+                                >
+                                    <span className={`material-symbols-outlined text-[20px] ${activeTab === tab.id ? 'filled' : ''}`}>
+                                        {tab.icon}
+                                    </span>
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Tab Content Area */}
+                    <div className="flex-1 w-full relative">
+                        
+                        {/* Tab 1: Identidad Institucional */}
+                        {activeTab === 'identity' && (
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-lg animate-fade-in">
+                                
+                                <div className="lg:col-span-2 flex flex-col gap-lg">
+                                    <div className="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant">
+                                        <h3 className="font-headline-md text-headline-md text-on-surface mb-md">Información Legal</h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                            <div className="flex flex-col gap-xs">
+                                                <label className="font-label-md text-label-md text-on-surface-variant">Nombre Legal</label>
+                                                <input type="text" defaultValue="SaludIPS S.A.S." className="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" />
+                                            </div>
+                                            <div className="flex flex-col gap-xs">
+                                                <label className="font-label-md text-label-md text-on-surface-variant">NIT</label>
+                                                <input type="text" defaultValue="900.123.456-7" className="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" />
+                                            </div>
+                                            <div className="flex flex-col gap-xs md:col-span-2">
+                                                <label className="font-label-md text-label-md text-on-surface-variant">Dirección Principal</label>
+                                                <input type="text" defaultValue="Av. Principal #123-45, Torre Médica" className="w-full rounded-lg border-outline-variant bg-surface-container-lowest px-md py-sm text-on-surface focus:ring-primary focus:border-primary font-body-md" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant">
+                                        <h3 className="font-headline-md text-headline-md text-on-surface mb-md">Plantillas de Documentos Oficiales</h3>
+                                        
+                                        <div className="flex flex-col gap-lg">
+                                            <div className="flex flex-col gap-sm">
+                                                <label className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+                                                    <span>Encabezado de Documento</span>
+                                                    <button className="text-primary hover:text-primary-container text-sm font-medium">Insertar Variables</button>
+                                                </label>
+                                                <div className="border border-outline-variant rounded-lg overflow-hidden">
+                                                    <div className="bg-surface-container-low border-b border-outline-variant p-2 flex gap-2">
+                                                        <button className="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span className="material-symbols-outlined text-[18px]">format_bold</span></button>
+                                                        <button className="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span className="material-symbols-outlined text-[18px]">format_italic</span></button>
+                                                        <div className="w-px h-6 bg-outline-variant mx-1"></div>
+                                                        <button className="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span className="material-symbols-outlined text-[18px]">format_align_left</span></button>
+                                                        <button className="p-1 text-on-surface-variant hover:bg-surface-container-high rounded"><span className="material-symbols-outlined text-[18px]">format_align_center</span></button>
+                                                    </div>
+                                                    <textarea rows="3" className="w-full border-0 focus:ring-0 p-md font-body-sm resize-none" defaultValue="SISTEMA DE GESTIÓN DE CALIDAD&#10;{DOCUMENT_TITLE} - {DOCUMENT_CODE}"></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-col gap-sm">
+                                                <label className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+                                                    <span>Pie de Página</span>
+                                                </label>
+                                                <div className="border border-outline-variant rounded-lg overflow-hidden">
+                                                    <textarea rows="2" className="w-full border-0 focus:ring-0 p-md font-body-sm resize-none bg-surface-container-lowest" defaultValue="Versión: {VERSION} | Fecha de Aprobación: {APPROVAL_DATE}&#10;Copia no controlada si se imprime."></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="lg:col-span-1">
+                                    <div className="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-surface-variant h-full">
+                                        <h3 className="font-headline-md text-headline-md text-on-surface mb-md">Logotipo Institucional</h3>
+                                        <div className="flex flex-col items-center justify-center p-xl border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+                                            <img src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ" alt="SaludIPS Logo Preview" className="h-16 w-auto object-contain mb-lg opacity-80 group-hover:opacity-100 transition-opacity" />
+                                            <div className="flex flex-col items-center text-center gap-xs">
+                                                <span className="material-symbols-outlined text-outline text-[32px]">cloud_upload</span>
+                                                <p className="font-label-md text-label-md text-on-surface">Arrastrar nuevo logo o hacer clic</p>
+                                                <p className="font-body-sm text-body-sm text-on-surface-variant">PNG o SVG, máximo 2MB.<br/>Fondo transparente recomendado.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        )}
+
+                        {/* Tab 2: Parametrización */}
+                        {activeTab === 'parameters' && (
+                            <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden animate-fade-in flex flex-col h-full min-h-[500px]">
+                                <div className="p-lg border-b border-surface-variant flex justify-between items-center bg-surface-container-lowest">
+                                    <div>
+                                        <h3 className="font-headline-md text-headline-md text-on-surface">Nomenclatura Documental</h3>
+                                        <p className="font-body-sm text-body-sm text-on-surface-variant">Gestión de prefijos y consecutivos para la codificación automática.</p>
+                                    </div>
+                                    <button className="flex items-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80 transition-colors">
+                                        <span className="material-symbols-outlined">add</span>
+                                        Nueva Sigla
+                                    </button>
+                                </div>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr className="bg-surface-container-low border-b border-outline-variant">
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Sigla</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Significado (Tipo de Documento)</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold">Consecutivo Actual</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-24">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-surface-variant">
+                                            <tr className="hover:bg-surface-container-low/50 transition-colors">
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface"><span className="bg-surface-variant px-2 py-1 rounded">POE</span></td>
+                                                <td className="p-md font-body-md text-body-md text-on-surface">Procedimiento Operativo Estándar</td>
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface-variant">0045</td>
+                                                <td className="p-md">
+                                                    <div className="flex gap-2">
+                                                        <button className="text-secondary hover:text-primary transition-colors"><span className="material-symbols-outlined text-[20px]">edit</span></button>
+                                                        <button className="text-secondary hover:text-error transition-colors"><span className="material-symbols-outlined text-[20px]">delete</span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-surface-container-low/50 transition-colors">
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface"><span className="bg-surface-variant px-2 py-1 rounded">MNL</span></td>
+                                                <td className="p-md font-body-md text-body-md text-on-surface">Manual Institucional</td>
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface-variant">0012</td>
+                                                <td className="p-md">
+                                                    <div className="flex gap-2">
+                                                        <button className="text-secondary hover:text-primary transition-colors"><span className="material-symbols-outlined text-[20px]">edit</span></button>
+                                                        <button className="text-secondary hover:text-error transition-colors"><span className="material-symbols-outlined text-[20px]">delete</span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-surface-container-low/50 transition-colors">
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface"><span className="bg-surface-variant px-2 py-1 rounded">GIA</span></td>
+                                                <td className="p-md font-body-md text-body-md text-on-surface">Guía de Práctica Clínica</td>
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface-variant">0128</td>
+                                                <td className="p-md">
+                                                    <div className="flex gap-2">
+                                                        <button className="text-secondary hover:text-primary transition-colors"><span className="material-symbols-outlined text-[20px]">edit</span></button>
+                                                        <button className="text-secondary hover:text-error transition-colors"><span className="material-symbols-outlined text-[20px]">delete</span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-surface-container-low/50 transition-colors">
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface"><span className="bg-surface-variant px-2 py-1 rounded">FRM</span></td>
+                                                <td className="p-md font-body-md text-body-md text-on-surface">Formato / Registro</td>
+                                                <td className="p-md font-code-sm text-code-sm text-on-surface-variant">0541</td>
+                                                <td className="p-md">
+                                                    <div className="flex gap-2">
+                                                        <button className="text-secondary hover:text-primary transition-colors"><span className="material-symbols-outlined text-[20px]">edit</span></button>
+                                                        <button className="text-secondary hover:text-error transition-colors"><span className="material-symbols-outlined text-[20px]">delete</span></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Tab 3: Macroprocesos */}
+                        {activeTab === 'processes' && (
+                            <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant p-lg animate-fade-in">
+                                <div className="flex justify-between items-center mb-lg">
+                                    <div>
+                                        <h3 className="font-headline-md text-headline-md text-on-surface">Estructura de Servicios y Procesos</h3>
+                                        <p className="font-body-sm text-body-sm text-on-surface-variant">Defina las áreas y asigne responsables de calidad para cada macroproceso.</p>
+                                    </div>
+                                    <button className="flex items-center gap-2 px-md py-sm rounded-lg font-label-md text-label-md border border-outline text-on-surface hover:bg-surface-container-low transition-colors">
+                                        <span className="material-symbols-outlined">add_business</span>
+                                        Añadir Proceso
+                                    </button>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                                    {/* Card 1 */}
+                                    <div className="border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group">
+                                        <div className="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+                                        <div className="flex justify-between items-start mb-sm">
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+                                                    <span className="material-symbols-outlined text-[18px]">vaccines</span>
+                                                </div>
+                                                <h4 className="font-label-md text-label-md text-on-surface font-bold">Farmacia Hospitalaria</h4>
+                                            </div>
+                                            <button className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span className="material-symbols-outlined text-[18px]">more_vert</span></button>
+                                        </div>
+                                        <div className="mt-md">
+                                            <label className="font-body-sm text-body-sm text-on-surface-variant block mb-1">Responsable de Calidad</label>
+                                            <select className="w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary">
+                                                <option>Dr. Roberto Sánchez</option>
+                                                <option>Dra. Maria López</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {/* Card 2 */}
+                                    <div className="border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group">
+                                        <div className="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+                                        <div className="flex justify-between items-start mb-sm">
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+                                                    <span className="material-symbols-outlined text-[18px]">biotech</span>
+                                                </div>
+                                                <h4 className="font-label-md text-label-md text-on-surface font-bold">Laboratorio Clínico</h4>
+                                            </div>
+                                            <button className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span className="material-symbols-outlined text-[18px]">more_vert</span></button>
+                                        </div>
+                                        <div className="mt-md">
+                                            <label className="font-body-sm text-body-sm text-on-surface-variant block mb-1">Responsable de Calidad</label>
+                                            <select className="w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary">
+                                                <option>Dra. Elena Gómez</option>
+                                                <option>Lic. Carlos Ruiz</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {/* Card 3 */}
+                                    <div className="border border-outline-variant rounded-xl p-md bg-surface hover:shadow-sm transition-shadow relative overflow-hidden group">
+                                        <div className="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+                                        <div className="flex justify-between items-start mb-sm">
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+                                                    <span className="material-symbols-outlined text-[18px]">stethoscope</span>
+                                                </div>
+                                                <h4 className="font-label-md text-label-md text-on-surface font-bold">Consulta Externa</h4>
+                                            </div>
+                                            <button className="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity"><span className="material-symbols-outlined text-[18px]">more_vert</span></button>
+                                        </div>
+                                        <div className="mt-md">
+                                            <label className="font-body-sm text-body-sm text-on-surface-variant block mb-1">Responsable de Calidad</label>
+                                            <select className="w-full text-sm border-outline-variant rounded-md bg-surface-container-lowest py-1.5 focus:ring-primary focus:border-primary">
+                                                <option>Dr. Andrés Pineda</option>
+                                                <option>Dra. Sofia Mendez</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {/* Card 4 - Add New */}
+                                    <div className="border-2 border-dashed border-outline-variant rounded-xl p-md bg-surface-container-low flex flex-col items-center justify-center min-h-[140px] cursor-pointer hover:bg-surface-container transition-colors">
+                                        <span className="material-symbols-outlined text-outline text-[32px] mb-2">add_circle</span>
+                                        <span className="font-label-md text-label-md text-on-surface-variant">Nuevo Macroproceso</span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Tab 4: Matriz de Enrutamiento */}
+                        {activeTab === 'routing' && (
+                            <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden animate-fade-in flex flex-col">
+                                <div className="p-lg border-b border-surface-variant bg-surface-container-lowest">
+                                    <h3 className="font-headline-md text-headline-md text-on-surface">Matriz de Flujos de Aprobación</h3>
+                                    <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure quién revisa y quién aprueba documentalmente según el origen y tipo de documento.</p>
+                                    
+                                    <div className="mt-md flex gap-sm">
+                                        <div className="relative flex-1 max-w-xs">
+                                            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">filter_list</span>
+                                            <select className="w-full pl-10 pr-8 py-2 border-outline-variant rounded-lg bg-surface font-body-sm focus:ring-primary">
+                                                <option>Todos los Procesos</option>
+                                                <option>Farmacia Hospitalaria</option>
+                                                <option>Laboratorio Clínico</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-left border-collapse min-w-[800px]">
+                                        <thead>
+                                            <tr className="bg-surface-container-low border-b border-outline-variant">
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4">Origen (Proceso)</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4">Tipo de Documento</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4">Revisor Designado</th>
+                                                <th className="p-md font-label-md text-label-md text-on-surface-variant font-semibold w-1/4">Aprobador Final</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-surface-variant">
+                                            <tr className="hover:bg-surface-container-low/30 transition-colors">
+                                                <td className="p-md">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="material-symbols-outlined text-primary text-[18px]">vaccines</span>
+                                                        <span className="font-body-md text-body-md text-on-surface">Farmacia Hospitalaria</span>
+                                                    </div>
+                                                </td>
+                                                <td className="p-md">
+                                                    <span className="bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30">POE (Procedimiento)</span>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Responsable Calidad (Área)</option>
+                                                        <option>Comité Técnico</option>
+                                                        <option>Jefe de Área</option>
+                                                    </select>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Dirección Médica</option>
+                                                        <option>Gerencia General</option>
+                                                        <option>Comité de Calidad</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-surface-container-low/30 transition-colors">
+                                                <td className="p-md">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="material-symbols-outlined text-primary text-[18px]">vaccines</span>
+                                                        <span className="font-body-md text-body-md text-on-surface">Farmacia Hospitalaria</span>
+                                                    </div>
+                                                </td>
+                                                <td className="p-md">
+                                                    <span className="bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30">FRM (Formato)</span>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Jefe de Área</option>
+                                                        <option>Responsable Calidad (Área)</option>
+                                                    </select>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Responsable Calidad (Área)</option>
+                                                        <option>Dirección Médica</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-surface-container-low/30 transition-colors">
+                                                <td className="p-md">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="material-symbols-outlined text-tertiary text-[18px]">biotech</span>
+                                                        <span className="font-body-md text-body-md text-on-surface">Laboratorio Clínico</span>
+                                                    </div>
+                                                </td>
+                                                <td className="p-md">
+                                                    <span className="bg-surface-variant px-2 py-1 rounded text-xs font-medium border border-outline-variant/30">MNL (Manual)</span>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Comité Técnico</option>
+                                                        <option>Responsable Calidad (Área)</option>
+                                                    </select>
+                                                </td>
+                                                <td className="p-md">
+                                                    <select className="w-full text-sm border-transparent hover:border-outline-variant bg-transparent hover:bg-surface rounded-md py-1 focus:ring-primary focus:border-primary transition-colors">
+                                                        <option>Gerencia General</option>
+                                                        <option>Dirección Médica</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div className="p-sm bg-surface-container-lowest border-t border-surface-variant flex justify-center">
+                                    <button className="text-primary hover:bg-primary-container/10 px-md py-sm rounded-lg font-label-md text-label-md transition-colors flex items-center gap-2">
+                                        <span className="material-symbols-outlined text-[18px]">add</span>
+                                        Añadir Regla de Enrutamiento
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ConfigSettingsApp />);
+    </script>
+<style>
+        /* Lightweight animation for tab switching */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        
+        /* Hide scrollbar for tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+
+</body></html>

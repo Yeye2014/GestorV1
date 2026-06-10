@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IPS Compliance Manager - Configuración Global</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#5dd6f3",
+                      "primary-container": "#0052cc",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "surface-container-high": "#e7e8ea",
+                      "inverse-surface": "#2e3132",
+                      "on-primary-container": "#c4d2ff",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9fb",
+                      "on-secondary-fixed": "#0d1c2d",
+                      "on-tertiary-container": "#70e2ff",
+                      "primary": "#003d9b",
+                      "on-tertiary-fixed-variant": "#004e5d",
+                      "outline-variant": "#c3c6d6",
+                      "tertiary": "#004b58",
+                      "outline": "#737685",
+                      "on-secondary-container": "#556477",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-variant": "#e1e2e4",
+                      "inverse-primary": "#b2c5ff",
+                      "surface-container": "#edeef0",
+                      "tertiary-container": "#006476",
+                      "secondary": "#516072",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "on-background": "#191c1e",
+                      "primary-fixed": "#dae2ff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f0f1f3",
+                      "surface": "#f8f9fb",
+                      "on-tertiary-fixed": "#001f26",
+                      "on-primary-fixed": "#001848",
+                      "tertiary-fixed": "#adecff",
+                      "surface-tint": "#0c56d0",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-surface-variant": "#434654",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d9dadc",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-secondary-fixed-variant": "#39485a",
+                      "secondary-fixed": "#d5e4fa",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f8f9fb",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1e",
+                      "secondary-container": "#d2e1f7",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sidebar-width": "260px",
+                      "lg": "24px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "xxl": "48px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "code-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "code-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+      </style>
+</head>
+<body class="bg-background font-body-md text-on-background flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex w-sidebar-width h-screen fixed left-0 top-0 flex-col py-md overflow-y-auto bg-primary dark:bg-primary shadow-md z-20">
+<div class="px-lg mb-lg flex items-center justify-center">
+<img alt="Brand logo" class="h-10 object-contain w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                Patient Records
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                Clinical Audit
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">verified</span>
+                ISO Compliance
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Risk Management
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">biotech</span>
+                Quality Control
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Document Archive
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">school</span>
+                Staff Training
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+                Resource Allocation
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">description</span>
+                Policy Center
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Regulatory reporting
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">emergency</span>
+                Incidents
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">sanitizer</span>
+                Sterilization Log
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">local_pharmacy</span>
+                Pharmacy Audit
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">science</span>
+                Lab Safety
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm bg-tertiary-fixed-dim text-on-tertiary-fixed rounded-lg mx-2 transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings_suggest</span>
+                Equipment Maintenance
+            </a>
+</nav>
+<div class="mt-auto px-lg">
+<button class="w-full bg-tertiary-container text-on-tertiary-container py-2 rounded-md font-label-md text-label-md hover:bg-opacity-90 mb-lg">
+                New Document Audit
+            </button>
+</div>
+<div class="border-t border-primary-fixed-dim pt-md px-sm space-y-1">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-on-primary-fixed-variant transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-sidebar-width flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="w-full h-16 bg-surface-container-lowest dark:bg-surface-dim shadow-sm flex justify-between items-center px-lg border-b border-outline-variant dark:border-outline z-10 shrink-0">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim font-bold">IPS Compliance Manager</h1>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-high p-1 pr-3 rounded-full transition-colors duration-200">
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Professional headshot of a healthcare administrator in a clean modern clinic setting, bright lighting, corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVKqC2vKOu4j2l4dNRyA9-Ztn4INivEvLpSE3QCsAt-NTDAjcNZmsDmz2s8HziV3U_8jCu9TpKPlqapP-srGJVz0AEt-XA-0ea179i9NtsKeDByYx8BoWd8hQIYj5bgmmdCimUi4gAm0wxrUVC8RSog5bP_NjwxyrgGY7WTXROCbXGtlPHz5cwpMwB_FDsHeRBQxby7IrIF9OP55Hnh0lkAIHNK8hJba5ARIGqFwiw2cHcG2v24NU8ErCiOT-VAUigrJ6_ltJ1T5DK"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium hidden sm:block">Admin Settings</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 overflow-y-auto p-lg lg:p-xl bg-surface">
+<div class="max-w-container-max mx-auto space-y-lg">
+<!-- Page Header -->
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-xs">Configuración Global</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestione la identidad visual, estructuras de documentos y flujos de aprobación.</p>
+</div>
+<!-- Tabs -->
+<div class="border-b border-outline-variant">
+<nav aria-label="Tabs" class="flex gap-lg">
+<button class="font-label-md text-label-md pb-sm border-b-2 border-primary text-primary font-bold transition-colors" id="btn-tab1" onclick="switchTab('tab1')">
+                            Parametrización Global
+                        </button>
+<button class="font-label-md text-label-md pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-background transition-colors" id="btn-tab2" onclick="switchTab('tab2')">
+                            Estructura de Procesos
+                        </button>
+<button class="font-label-md text-label-md pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-background transition-colors" id="btn-tab3" onclick="switchTab('tab3')">
+                            Matriz de Enrutamiento
+                        </button>
+</nav>
+</div>
+<!-- Tab 1: Parametrización Global -->
+<div class="tab-content active space-y-lg" id="tab1">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Identidad Visual -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg">
+<h3 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">branding_watermark</span>
+                                Identidad Visual
+                            </h3>
+<div class="space-y-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Nombre IPS</label>
+<input class="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Centro Médico Sanitas"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">NIT</label>
+<input class="w-full bg-surface border border-outline-variant rounded-md px-sm py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="900.123.456-7"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Logo Institucional</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg text-center hover:bg-surface-container transition-colors cursor-pointer flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">cloud_upload</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arrastre el archivo aquí o <span class="text-primary font-medium">explore</span></p>
+<p class="font-code-sm text-code-sm text-outline mt-1">PNG, JPG hasta 2MB</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Constructor de Encabezado -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg">
+<h3 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">view_headline</span>
+                                Constructor de Encabezado
+                            </h3>
+<div class="space-y-md">
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-sm py-2 rounded-md font-label-md hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">image</span>
+                                    Cargar Imagen de Encabezado
+                                </button>
+<div class="bg-surface p-sm rounded-md border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface mb-sm">Elementos Visibles</p>
+<div class="grid grid-cols-2 gap-sm">
+<label class="flex items-center gap-2">
+<input checked="" class="text-primary rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Código Documento</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="text-primary rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Versión</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="text-primary rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Fecha de Aprobación</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="text-primary rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Paginación (1 de N)</span>
+</label>
+<label class="flex items-center gap-2">
+<input checked="" class="text-primary rounded focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Nombre del Proceso</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Previsualización Encabezado -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg">
+<h3 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">preview</span>
+                            Previsualización de Plantilla (A4)
+                        </h3>
+<div class="bg-surface-variant p-lg rounded-lg flex justify-center overflow-x-auto">
+<!-- Mockup A4 Header -->
+<div class="bg-white w-[800px] h-32 border border-outline-variant shadow-sm flex items-center p-md shrink-0">
+<div class="w-1/4 pr-4 border-r border-outline-variant flex justify-center items-center h-full">
+<div class="w-24 h-12 bg-surface-container rounded border border-outline flex items-center justify-center text-outline font-code-sm">LOGO</div>
+</div>
+<div class="w-1/2 px-4 flex flex-col justify-center items-center text-center">
+<div class="h-4 bg-surface-container-high rounded w-3/4 mb-2"></div>
+<div class="h-3 bg-surface-container rounded w-1/2"></div>
+</div>
+<div class="w-1/4 pl-4 border-l border-outline-variant flex flex-col gap-1 text-xs text-on-surface-variant font-code-sm">
+<div class="flex justify-between"><span>Código:</span> <span>[COD]</span></div>
+<div class="flex justify-between"><span>Versión:</span> <span>[VER]</span></div>
+<div class="flex justify-between"><span>Fecha:</span> <span>[DATE]</span></div>
+<div class="flex justify-between"><span>Página:</span> <span>1 de X</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Parametrización -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-label-md text-label-md text-on-background">Prefijos Documentales</h3>
+<button class="text-primary hover:bg-primary-fixed rounded p-1"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface">
+<th class="p-sm font-label-md text-label-md text-on-surface-variant">Tipo de Documento</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant">Prefijo</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm">Procedimiento Operativo</td>
+<td class="p-sm"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">POE</span></td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm">Manual</td>
+<td class="p-sm"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">MAN</span></td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm">Guía Clínica</td>
+<td class="p-sm"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">GUI</span></td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Campos de Aprobación -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-label-md text-label-md text-on-background">Flujo de Aprobación Base</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface">
+<th class="p-sm font-label-md text-label-md text-on-surface-variant">Etapa</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant">Campos Requeridos</th>
+<th class="p-sm font-label-md text-label-md text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm font-medium">Elaboró</td>
+<td class="p-sm text-outline">Nombre, Cargo, Fecha, Firma</td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm font-medium">Revisó</td>
+<td class="p-sm text-outline">Nombre, Cargo, Fecha, Firma</td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-sm font-medium">Aprobó</td>
+<td class="p-sm text-outline">Nombre, Cargo, Fecha, Firma digital</td>
+<td class="p-sm text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-md border-t border-outline-variant">
+<button class="bg-primary text-on-primary px-lg py-2 rounded-md font-label-md text-label-md hover:bg-primary-fixed-variant transition-colors shadow-sm">
+                            Guardar Configuración
+                        </button>
+</div>
+</div>
+<!-- Tab 2: Estructura de Procesos -->
+<div class="tab-content bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg" id="tab2">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-background">Mapa de Macroprocesos</h3>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-sm py-2 rounded-md font-label-md hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> Nuevo Macroproceso
+                        </button>
+</div>
+<div class="border border-outline-variant rounded-md divide-y divide-outline-variant">
+<div class="p-sm flex justify-between items-center hover:bg-surface">
+<div>
+<span class="font-label-md text-label-md text-on-background block">Procesos Estratégicos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direccionamiento, Calidad, Planeación</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+</div>
+<div class="p-sm flex justify-between items-center hover:bg-surface">
+<div>
+<span class="font-label-md text-label-md text-on-background block">Procesos Misionales</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Atención Médica, Urgencias, Cirugía, Laboratorio</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+</div>
+<div class="p-sm flex justify-between items-center hover:bg-surface">
+<div>
+<span class="font-label-md text-label-md text-on-background block">Procesos de Apoyo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Talento Humano, Financiero, TI, Mantenimiento</span>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+</div>
+</div>
+</div>
+<!-- Tab 3: Matriz de Enrutamiento -->
+<div class="tab-content bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden" id="tab3">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-background">Matriz de Responsabilidades</h3>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-sm py-2 rounded-md font-label-md hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filtrar
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="border-b border-outline-variant bg-surface">
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Macroproceso</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Tipo Doc.</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Elaborador (Rol)</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Revisor (Rol)</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">Aprobador (Rol)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-md">Misionales &gt; Cirugía</td>
+<td class="p-md"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">POE</span></td>
+<td class="p-md">Jefe de Enfermería</td>
+<td class="p-md">Coordinador Médico</td>
+<td class="p-md font-medium text-primary">Director Médico</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-md">Apoyo &gt; Talento Humano</td>
+<td class="p-md"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">MAN</span></td>
+<td class="p-md">Analista TH</td>
+<td class="p-md">Coordinador TH</td>
+<td class="p-md font-medium text-primary">Gerente Administrativo</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest">
+<td class="p-md">Estratégicos &gt; Calidad</td>
+<td class="p-md"><span class="bg-surface-container px-2 py-1 rounded border border-outline-variant font-code-sm">GUI</span></td>
+<td class="p-md">Auditor de Calidad</td>
+<td class="p-md">Director de Calidad</td>
+<td class="p-md font-medium text-primary">Gerencia General</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Reset all buttons
+            document.querySelectorAll('[id^="btn-tab"]').forEach(btn => {
+                btn.classList.remove('border-primary', 'text-primary', 'font-bold');
+                btn.classList.add('border-transparent', 'text-on-surface-variant');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Highlight selected button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('border-transparent', 'text-on-surface-variant');
+            activeBtn.classList.add('border-primary', 'text-primary', 'font-bold');
+        }
+    </script>
+</body></html>

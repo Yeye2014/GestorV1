@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SaludIPS - Nueva Solicitud de Creación Documental</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface": "#f8f9fb",
+                      "primary": "#003d9b",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#001848",
+                      "tertiary": "#004b58",
+                      "secondary-fixed-dim": "#b1c6ff",
+                      "surface-tint": "#0c56d0",
+                      "surface-bright": "#f8f9fb",
+                      "surface-variant": "#e1e2e4",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-container": "#709bfe",
+                      "on-secondary-fixed": "#001946",
+                      "surface-dim": "#d9dadc",
+                      "on-secondary-container": "#003179",
+                      "surface-container-high": "#e7e8ea",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "on-tertiary-fixed": "#001f26",
+                      "tertiary-fixed": "#adecff",
+                      "secondary": "#285ab9",
+                      "on-tertiary-container": "#70e2ff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#5dd6f3",
+                      "inverse-on-surface": "#f0f1f3",
+                      "primary-fixed": "#dae2ff",
+                      "inverse-primary": "#b2c5ff",
+                      "on-surface": "#191c1e",
+                      "background": "#f8f9fb",
+                      "on-primary-container": "#c4d2ff",
+                      "on-background": "#191c1e",
+                      "tertiary-container": "#006476",
+                      "on-secondary-fixed-variant": "#00419d",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-tertiary-fixed-variant": "#004e5d",
+                      "on-surface-variant": "#434654",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#edeef0",
+                      "primary-container": "#0052cc",
+                      "secondary-fixed": "#d9e2ff",
+                      "outline-variant": "#c3c6d6",
+                      "outline": "#737685",
+                      "inverse-surface": "#2e3132"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "sidebar-width": "260px",
+                      "base": "8px",
+                      "xxl": "48px",
+                      "md": "16px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "code-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-hidden flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-primary dark:bg-on-primary-fixed-variant text-tertiary-fixed shadow-xl flex flex-col z-20">
+<!-- Header -->
+<div class="px-lg pt-xl pb-md flex flex-col gap-md border-b border-primary-fixed/10">
+<div class="h-12 w-auto flex items-center">
+<img alt="SaludIPS" class="h-10 object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-surface-container-lowest">Gestor Documental</h1>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim/80">IPS Administration</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto sidebar-scroll py-md px-sm flex flex-col gap-xs">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-tertiary-fixed font-bold border-l-4 border-tertiary-fixed bg-primary-container/20 transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-100" style="font-variation-settings: 'FILL' 1;">note_add</span>
+<span class="font-label-md text-label-md">Document Creation</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">rate_review</span>
+<span class="font-label-md text-label-md">Review</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">fact_check</span>
+<span class="font-label-md text-label-md">Approval</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">inventory_2</span>
+<span class="font-label-md text-label-md">Master List</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">history_edu</span>
+<span class="font-label-md text-label-md">Change Control</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">content_copy</span>
+<span class="font-label-md text-label-md">Controlled Copies</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">cancel_presentation</span>
+<span class="font-label-md text-label-md">Obsolete Documents</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">upload_file</span>
+<span class="font-label-md text-label-md">External Documents</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">folder_open</span>
+<span class="font-label-md text-label-md">Records</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">biotech</span>
+<span class="font-label-md text-label-md">Radiopharmacy/BPER</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">analytics</span>
+<span class="font-label-md text-label-md">Audits &amp; Reports</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">group_add</span>
+<span class="font-label-md text-label-md">Users &amp; Permissions</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts &amp; Notifications</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">assignment</span>
+<span class="font-label-md text-label-md">Traceability/Log</span>
+</a>
+</nav>
+<!-- Footer Actions -->
+<div class="p-md border-t border-primary-fixed/10 flex flex-col gap-xs">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-primary-fixed-dim/80 hover:bg-primary-container/10 hover:text-white transition-all duration-300 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-80 group-hover:opacity-100">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface w-full px-lg h-16 flex justify-between items-center bg-surface-container-low dark:bg-surface-container-highest shadow-sm z-10 shrink-0">
+<div class="flex items-center gap-md">
+<!-- Breadcrumbs could go here, keeping clean for now -->
+<span class="font-label-md text-label-md text-on-surface-variant">Document Creation / New Request</span>
+</div>
+<div class="flex items-center gap-sm text-primary dark:text-primary-fixed-dim">
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors duration-200 cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors duration-200 cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors duration-200 cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-xl">
+<div class="max-w-[1000px] mx-auto flex flex-col gap-lg pb-xxl">
+<!-- Page Title -->
+<div class="mb-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Nueva Solicitud de Creación Documental</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Complete los detalles para iniciar el ciclo de vida de un nuevo documento controlado.</p>
+</div>
+<!-- AI Status Panel -->
+<div class="bg-error-container border border-error/20 rounded-lg p-md flex items-start gap-md shadow-sm">
+<span class="material-symbols-outlined text-error mt-0.5">cloud_off</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-error-container">Servicio de IA: Fuera de línea</h4>
+<p class="font-body-sm text-body-sm text-on-error-container/80 mt-1">Las funciones de sugerencia de metadatos y revisión automática estructural no están disponibles. El documento deberá ser revisado manualmente por un administrador de calidad.</p>
+</div>
+</div>
+<!-- Basic Info Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="border-b border-outline-variant/30 px-lg py-md bg-surface-container-lowest flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">description</span>
+<h3 class="font-headline-md text-[18px] font-semibold text-on-surface">Información Básica</h3>
+</div>
+<div class="p-lg flex flex-col gap-lg">
+<!-- Alert Banner -->
+<div class="bg-secondary-fixed/50 border border-secondary-fixed text-on-secondary-container px-md py-sm rounded-lg flex items-center gap-sm text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<p>El código consecutivo oficial será asignado automáticamente al momento de la aprobación final para evitar saltos en el Listado Maestro.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Field: Tipo Documental -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface">Tipo Documental <span class="text-error">*</span></label>
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary py-2 px-3 h-[42px] shadow-sm appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Seleccione el tipo de documento</option>
+<option value="poe">Procedimiento Operativo Estandarizado (POE)</option>
+<option value="manual">Manual de Calidad</option>
+<option value="formato">Formato / Registro</option>
+<option value="instructivo">Instructivo de Trabajo</option>
+</select>
+</div>
+<!-- Field: Proceso Asociado -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface">Proceso Asociado <span class="text-error">*</span></label>
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary py-2 px-3 h-[42px] shadow-sm appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Seleccione el macroproceso</option>
+<option value="asistencial">Gestión Asistencial</option>
+<option value="administrativo">Gestión Administrativa y Financiera</option>
+<option value="calidad">Gestión de Calidad</option>
+<option value="farmacia">Servicio Farmacéutico / Radiofarmacia</option>
+</select>
+</div>
+<!-- Field: Nombre Propuesto (Full Width) -->
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface">Nombre Propuesto del Documento <span class="text-error">*</span></label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary py-2 px-3 h-[42px] shadow-sm" placeholder="Ej: Procedimiento para la recepción de medicamentos de control especial" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Template Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="border-b border-outline-variant/30 px-lg py-md bg-surface-container-lowest flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">post_add</span>
+<h3 class="font-headline-md text-[18px] font-semibold text-on-surface">Plantilla Base</h3>
+</div>
+<div class="p-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Descargue la plantilla institucional correspondiente para garantizar el cumplimiento del formato de calidad.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Template: POE -->
+<div class="border border-outline-variant/40 rounded-lg p-md flex flex-col items-center text-center gap-sm hover:border-primary hover:bg-primary-fixed/10 transition-colors cursor-pointer group">
+<div class="h-12 w-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">article</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Plantilla POE</h4>
+<p class="text-xs text-on-surface-variant mt-1">.DOCX (142 KB)</p>
+</div>
+<button class="mt-2 text-primary font-label-md text-sm flex items-center gap-1 group-hover:underline">
+<span class="material-symbols-outlined text-[16px]">download</span> Descargar
+                                </button>
+</div>
+<!-- Template: Manual -->
+<div class="border border-outline-variant/40 rounded-lg p-md flex flex-col items-center text-center gap-sm hover:border-primary hover:bg-primary-fixed/10 transition-colors cursor-pointer group">
+<div class="h-12 w-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Plantilla Manual</h4>
+<p class="text-xs text-on-surface-variant mt-1">.DOCX (210 KB)</p>
+</div>
+<button class="mt-2 text-primary font-label-md text-sm flex items-center gap-1 group-hover:underline">
+<span class="material-symbols-outlined text-[16px]">download</span> Descargar
+                                </button>
+</div>
+<!-- Template: Formato -->
+<div class="border border-outline-variant/40 rounded-lg p-md flex flex-col items-center text-center gap-sm hover:border-primary hover:bg-primary-fixed/10 transition-colors cursor-pointer group">
+<div class="h-12 w-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">feed</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Plantilla Formato</h4>
+<p class="text-xs text-on-surface-variant mt-1">.XLSX (85 KB)</p>
+</div>
+<button class="mt-2 text-primary font-label-md text-sm flex items-center gap-1 group-hover:underline">
+<span class="material-symbols-outlined text-[16px]">download</span> Descargar
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Upload Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="border-b border-outline-variant/30 px-lg py-md bg-surface-container-lowest flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+<h3 class="font-headline-md text-[18px] font-semibold text-on-surface">Carga de Borrador</h3>
+</div>
+<div class="p-lg">
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl bg-surface hover:bg-surface-container hover:border-primary/50 transition-all duration-200 flex flex-col items-center justify-center py-xl px-md text-center cursor-pointer min-h-[200px]">
+<div class="h-16 w-16 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">Arrastra tu documento borrador aquí</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Formatos soportados: .DOCX, .XLSX, .PDF. Tamaño máximo: 20MB. El documento debe contener las firmas de validación inicial si aplica.</p>
+<div class="mt-lg flex items-center gap-sm">
+<div class="h-px w-12 bg-outline-variant/50"></div>
+<span class="font-label-md text-xs text-outline font-medium">O</span>
+<div class="h-px w-12 bg-outline-variant/50"></div>
+</div>
+<button class="mt-sm bg-surface-container-highest text-on-surface-variant px-md py-2 rounded-lg font-label-md text-sm hover:bg-surface-dim transition-colors border border-outline-variant/30 shadow-sm">
+                                Explorar Archivos
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Sticky Footer Actions -->
+<div class="bg-surface-container-lowest border-t border-outline-variant/30 p-md px-xl flex justify-end items-center gap-md shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-10 shrink-0">
+<button class="px-lg py-2.5 rounded-lg border border-outline text-on-surface-variant font-label-md hover:bg-surface-container hover:text-on-surface transition-colors shadow-sm">
+                Guardar Borrador
+            </button>
+<div class="flex items-center gap-sm group relative">
+<button class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                    Enviar a Revisión (Bypass IA)
+                </button>
+<!-- Tooltip -->
+<div class="absolute bottom-full right-0 mb-2 w-64 bg-inverse-surface text-inverse-on-surface text-xs font-body-sm p-sm rounded shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 z-50 text-center">
+                    Se enviará directo al revisor humano debido a que la IA está offline
+                    <!-- Tooltip Arrow -->
+<div class="absolute top-full right-10 -mt-1 border-4 border-transparent border-t-inverse-surface"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

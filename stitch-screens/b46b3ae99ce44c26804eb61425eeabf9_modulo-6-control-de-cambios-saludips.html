@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control de Cambios - Gestor Documental IPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-primary-fixed-variant": "#0040a2", "on-secondary": "#ffffff", "tertiary-container": "#006476", "primary-fixed": "#dae2ff", primary: "#003d9b", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#004e5d", "inverse-surface": "#2e3132", "surface-container-low": "#f2f4f6", "secondary-fixed": "#d5e4fa", "surface-variant": "#e1e2e4", "surface-bright": "#f8f9fb", "inverse-primary": "#b2c5ff", surface: "#f8f9fb", "surface-dim": "#d9dadc", "primary-container": "#0052cc", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-tint": "#0c56d0", "surface-container-highest": "#e1e2e4", secondary: "#516072", "outline-variant": "#c3c6d6", "on-tertiary": "#ffffff", "inverse-on-surface": "#f0f1f3", "secondary-container": "#d2e1f7", "on-background": "#191c1e", tertiary: "#004b58", "on-secondary-fixed": "#0d1c2d", "on-primary-container": "#c4d2ff", "on-error": "#ffffff", "on-surface-variant": "#434654", "surface-container": "#edeef0", "surface-container-high": "#e7e8ea", "on-secondary-fixed-variant": "#39485a", "tertiary-fixed": "#adecff", "on-tertiary-fixed": "#001f26", error: "#ba1a1a", "on-secondary-container": "#556477", "tertiary-fixed-dim": "#5dd6f3", "on-surface": "#191c1e", outline: "#737685", "primary-fixed-dim": "#b2c5ff", "on-tertiary-container": "#70e2ff", "on-primary": "#ffffff", "on-primary-fixed": "#001848", "secondary-fixed-dim": "#b9c8de", background: "#f8f9fb"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xs: "4px", md: "16px", "container-max": "1440px", xxl: "48px", lg: "24px", xl: "32px", sm: "12px", "sidebar-width": "260px", base: "8px"}, fontFamily: {"display-lg": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "code-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "code-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}]}}}};</script>
+</head>
+<body class="bg-background font-body-md text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-width bg-primary dark:bg-on-primary-fixed-variant shadow-xl flex flex-col overflow-y-auto z-20">
+<div class="p-lg flex flex-col gap-base border-b border-on-primary/10">
+<img alt="Logo de SaludIPS" class="w-full h-auto mb-sm" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary">SaludIPS</h1>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim">Gestión Documental Clinica</p>
+<button class="mt-md bg-on-primary text-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-surface-container-low transition-colors duration-200 w-full flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Nuevo Documento
+            </button>
+</div>
+<ul class="flex-1 py-md flex flex-col gap-xs font-body-md text-body-md">
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="clinical_notes">clinical_notes</span>
+                    Historias Clínicas
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="description">description</span>
+                    Consentimientos
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="verified_user">verified_user</span>
+                    Auditoría
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="payments">payments</span>
+                    Facturación
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-tertiary-fixed-dim border-l-4 border-tertiary-fixed-dim bg-on-primary-fixed-variant/20 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined scale-[0.98] transition-transform" data-icon="medical_services">medical_services</span>
+                    Farmacia
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="calendar_today">calendar_today</span>
+                    Citas
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="biotech">biotech</span>
+                    Laboratorio
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="radiology">radiology</span>
+                    Radiología
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="person_add">person_add</span>
+                    Usuarios
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="analytics">analytics</span>
+                    Reportes
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="gavel">gavel</span>
+                    Normatividad
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="inventory_2">inventory_2</span>
+                    Archivo
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="settings">settings</span>
+                    Configuración
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-lg py-sm text-on-primary/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 hover:bg-primary-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-[0.98] transition-transform" data-icon="help">help</span>
+                    Soporte
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-sidebar-width flex flex-col bg-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-lg bg-surface-bright dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline z-10 sticky top-0 w-full">
+<div class="flex items-center gap-md flex-1">
+<span class="font-headline-md text-headline-md font-extrabold text-primary">SaludIPS Compliance</span>
+<div class="relative max-w-md w-full ml-lg">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-xs pl-xxl pr-md font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Buscar documentos, políticas, IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high p-xs rounded-full transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-xs right-xs w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high p-xs rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<button class="flex items-center gap-sm hover:bg-surface-container-high p-xs rounded-lg transition-colors group">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md overflow-hidden">
+<img alt="Avatar del Auditor" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor or hospital administrator in a clinical setting. Soft, natural lighting. She is wearing a white coat or professional blue scrubs, smiling subtly. Light mode medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM4_1XhEWp9NRDEC7ufAA1uToDandZ8TbrDIhzIbmlX302HoQcuMTHxKUlN4jpHIile-sHZhnqXAwf499tzUeY0aAXkaI0FXFrJ1CeKCWalIi1i2JKKhzsWQBUYp7qfb6GxCQpNI__N3bESRCv-k6u_Vo-r1SPknb7jsptQVbxQGolSfC97cSfNaNjC9mE23-_NjwWngf4THo4Q2fymrQVYMIoacn0gYeozecqR53RKo8TBKURM_tMFHJ6tI0kCLMJPfDpErtvClkb"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Perfil</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-xl overflow-y-auto">
+<div class="max-w-container-max mx-auto space-y-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Gestión de Control de Cambios Documentales</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Revisión y aprobación de actualizaciones a documentos institucionales.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                            Ver historial
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-sm shadow-md">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                            Solicitar nuevo cambio
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Active Requests List -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Solicitudes Activas</h3>
+<span class="bg-secondary-container text-on-secondary-container font-code-sm text-code-sm px-2 py-1 rounded-full">3 Pendientes</span>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Request Item 1 (Active) -->
+<div class="p-md border-l-4 border-primary bg-primary-container/5 hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-primary bg-primary-fixed px-2 py-0.5 rounded text-xs">POE-001</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Hace 2h</span>
+</div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface mb-xs">Protocolo de Bioseguridad en Urgencias</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-sm">Actualización de protocolos de seguridad según nueva normativa nacional de salud. Inclusión de nuevos EPP.</p>
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Dr. Carlos Mendoza" class="w-full h-full object-cover" data-alt="A small avatar of a male doctor in his 40s wearing a white lab coat. Professional, clean medical setting. Soft, clinical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_Hk6delx3lc5IPRFnvJvHu13p1Bo4K0TBJpt21dfEood05XX951UEf_XQB1U6WHCpu9MYwTK0F2UBK_ejkgPYQksNFSiv7zbZtBXBnqlKjsbyXq1O9k6AAbdirCDM_uzQ4UYCoTJBoq87Q75JQWMhDYb_fkNBB_K1Ot11KRWlFVnGMchgYp1K9sNwlE5905s4NRpfI0hlQ2qQiiG4bvXB3GBjwcDE-6R1yqfZhBbjgFtO_bko5-1DNECk4FnIszEPL9VjMr6Ue-lO"/>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Por Dr. Carlos M.</span>
+</div>
+</div>
+<!-- Request Item 2 -->
+<div class="p-md border-l-4 border-transparent hover:bg-surface-container transition-colors cursor-pointer border-b border-outline-variant">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-secondary bg-secondary-fixed px-2 py-0.5 rounded text-xs">FOR-045</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Ayer</span>
+</div>
+<h4 class="font-body-md text-body-md font-medium text-on-surface mb-xs">Formato de Consentimiento Quirúrgico</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mb-sm">Ajuste legal en cláusula de responsabilidad civil.</p>
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant flex items-center justify-center bg-tertiary text-on-tertiary font-code-sm text-code-sm">
+                                        AL
+                                    </div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Por Ana L. (Jurídico)</span>
+</div>
+</div>
+<!-- Request Item 3 -->
+<div class="p-md border-l-4 border-transparent hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded text-xs">MAN-012</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">05 Oct</span>
+</div>
+<h4 class="font-body-md text-body-md font-medium text-on-surface mb-xs">Manual de Gestión de Residuos</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mb-sm">Corrección de referencias cruzadas y numeración.</p>
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Ing. ambiental" class="w-full h-full object-cover" data-alt="Small avatar of a female environmental engineer or facility manager in a corporate setting. Confident expression, well-lit modern office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPm-2v32PPupBD6-muTigTePIwF43g6p0CmRY2nbMEObZFEYKGN6xQy8SrhSveTgRlR8naYFjm8KPz9ZSXzxjuX5GI15T6YbJY3dOEZ-GCvtCzFR4OGcvMXRccNvFOgIJCk2nFoCQuVfdOAIA328khaL--l1UxaWMmidgqVkd3OyuxdZ1xCxU3hA1jomZGKILJHGjIz_zRt8Heva_wh--OlFJwtLe-YOTyc1mg-6vDPM6rWL8vKfoO80aln26dEC2m4GoaLY3JZlBR"/>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Por Ing. Rosa G.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Detail View -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<!-- Header Detail Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<div class="flex justify-between items-start mb-md">
+<div>
+<div class="flex items-center gap-sm mb-sm">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-md font-label-md text-label-md tracking-wider">POE-001</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-code-sm text-code-sm flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                                            Pendiente Revisión
+                                        </span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Protocolo de Bioseguridad en Urgencias</h3>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm text-error hover:bg-error-container hover:text-on-error-container rounded-lg transition-colors border border-transparent hover:border-error/30" title="Rechazar">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="px-lg py-sm bg-secondary text-on-secondary font-label-md text-label-md rounded-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors shadow-md flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                                        Aprobar Cambio
+                                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface-variant mb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span> Motivo del Cambio
+                                    </h5>
+<p class="font-body-md text-body-md text-on-surface">Actualización de protocolos de seguridad según nueva normativa nacional de salud. Se incluyen anexos sobre nuevos EPP para manejo de enfermedades respiratorias agudas.</p>
+</div>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Solicitante:</span>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Dr. Carlos Mendoza" class="w-full h-full object-cover" data-alt="A small avatar of a male doctor in his 40s wearing a white lab coat. Professional, clean medical setting. Soft, clinical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-ipB3ttIsu7AcJOSqRcYkZBaXEW4dX-mi4Hxql9cUCmY1b5fqGluBcR67PTHG5GfemUNrvtqKMgAyCKU4gY4ajZIy9B1hGTJ5i4-TVrsyZPvnAt3oT6uT36zJUAtQfq98AU8a8a1f-VVkBBlo8Xd8BzqHzHW3xAxg_v_oXXgafEosfBKBqC8FYSTdhlDRvYDjDNvsdPQ5kyBqsF4gT0j0bIPDXccqgW6LOPdX_9jOy_tnqFVSGTnyjYkWTFa6hNEOjm3lQxfcOrO8"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Dr. Carlos Mendoza</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Responsable:</span>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Dra. Elena Garzón" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor or hospital administrator in a clinical setting. Soft, natural lighting. She is wearing a white coat or professional blue scrubs, smiling subtly. Light mode medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPYhMUZS3eITsq9HjNO0-oVTwRo46GfuPiXTm8KoP8fLTgAXn8fv4_KbUG6B8oilszAHCdpLhvIjoR5mt7pwcB6feQnFCTbwylAzndIe9Wu8eiaw9QHc2l5r2onrfVX-cWtPqUdjcR8QpUPSbOOjDV9e0pFg6bp-0qprFTqyJ-ZqdoYQT9tqEbtPLJLg65ewOeCAV-2ZERirjYVm44sQ_oTcpMoS6dYxj-3vTMEjTQ7WCEbhckRs_TqQ4W2iNTelHhq0vb8UptJUPE"/>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Dra. Elena Garzón</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Diff Viewer / Comparison Area -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex-1 flex flex-col overflow-hidden">
+<div class="p-sm border-b border-outline-variant bg-surface-container flex justify-between items-center">
+<h4 class="font-label-md text-label-md text-on-surface flex items-center gap-sm px-sm">
+<span class="material-symbols-outlined" data-icon="compare">compare</span>
+                                    Comparativa de Versiones
+                                </h4>
+<div class="flex bg-surface-container-lowest rounded border border-outline-variant p-0.5">
+<button class="px-md py-xs text-sm font-label-md text-label-md bg-surface-container-high rounded-sm text-on-surface shadow-sm">Lado a Lado</button>
+<button class="px-md py-xs text-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface">Unificado</button>
+</div>
+</div>
+<div class="flex-1 flex overflow-hidden">
+<!-- Version 1 (Old) -->
+<div class="w-1/2 border-r border-outline-variant flex flex-col bg-surface-bright">
+<div class="bg-surface-container-low border-b border-outline-variant/50 p-sm text-center font-code-sm text-code-sm text-on-surface-variant sticky top-0 shadow-sm">
+                                        Versión Anterior (v1.0) - Vigente
+                                    </div>
+<div class="p-lg font-body-md text-body-md text-on-surface space-y-md overflow-y-auto">
+<h2 class="font-headline-md text-headline-md mb-md">3. Procedimientos Específicos</h2>
+<p>3.1 El personal que ingrese al área de triage respiratorio deberá portar mascarilla quirúrgica en todo momento.</p>
+<p class="bg-error-container/20 text-on-surface border-l-2 border-error p-sm rounded-r">
+<del class="text-error decoration-2">3.2 Los guantes de látex se cambiarán cada vez que se atienda a un nuevo paciente, depositándolos en la caneca roja de riesgo biológico.</del>
+</p>
+<p>3.3 La limpieza de superficies de alto contacto se realizará con hipoclorito al 0.5% cada 4 horas.</p>
+<p>...</p>
+</div>
+</div>
+<!-- Version 2 (New) -->
+<div class="w-1/2 flex flex-col bg-surface-container-lowest">
+<div class="bg-primary-container/10 border-b border-outline-variant/50 p-sm text-center font-code-sm text-code-sm text-primary font-medium sticky top-0 shadow-sm">
+                                        Nueva Versión Propuesta (v2.0)
+                                    </div>
+<div class="p-lg font-body-md text-body-md text-on-surface space-y-md overflow-y-auto">
+<h2 class="font-headline-md text-headline-md mb-md">3. Procedimientos Específicos</h2>
+<p>3.1 El personal que ingrese al área de triage respiratorio deberá portar <ins class="bg-primary-container/20 text-primary-container font-semibold no-underline px-1 rounded">respirador N95 o superior</ins> en todo momento.</p>
+<p class="bg-primary-fixed/30 border-l-2 border-primary p-sm rounded-r">
+<ins class="no-underline text-on-primary-fixed-variant">3.2 El uso de bata antifluidos es obligatorio. Los guantes de nitrilo se cambiarán entre pacientes, depositándolos en la caneca roja, seguido de higienización de manos con alcohol glicerinado.</ins>
+</p>
+<p>3.3 La limpieza de superficies de alto contacto se realizará con <ins class="bg-primary-container/20 text-primary-container font-semibold no-underline px-1 rounded">amonios cuaternarios de quinta generación</ins> cada <ins class="bg-primary-container/20 text-primary-container font-semibold no-underline px-1 rounded">2 horas</ins>.</p>
+<p>...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

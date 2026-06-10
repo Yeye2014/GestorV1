@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aprobación Documental - Gestor Documental IPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"primary-fixed": "#dae2ff", "secondary-fixed-dim": "#b9c8de", "on-background": "#191c1e", "surface-dim": "#d9dadc", "tertiary-fixed-dim": "#5dd6f3", "inverse-on-surface": "#f0f1f3", error: "#ba1a1a", background: "#f8f9fb", "on-error": "#ffffff", "tertiary-container": "#006476", "primary-container": "#0052cc", "on-primary-container": "#c4d2ff", "inverse-primary": "#b2c5ff", "surface-variant": "#e1e2e4", "surface-container-lowest": "#ffffff", outline: "#737685", "primary-fixed-dim": "#b2c5ff", tertiary: "#004b58", "on-tertiary-fixed-variant": "#004e5d", "on-error-container": "#93000a", "surface-container-highest": "#e1e2e4", secondary: "#516072", "error-container": "#ffdad6", "secondary-fixed": "#d5e4fa", "surface-container-high": "#e7e8ea", "tertiary-fixed": "#adecff", "on-tertiary-fixed": "#001f26", "surface-tint": "#0c56d0", "on-secondary": "#ffffff", surface: "#f8f9fb", "on-primary": "#ffffff", "on-tertiary-container": "#70e2ff", primary: "#003d9b", "on-tertiary": "#ffffff", "surface-container": "#edeef0", "on-secondary-fixed": "#0d1c2d", "surface-bright": "#f8f9fb", "inverse-surface": "#2e3132", "secondary-container": "#d2e1f7", "surface-container-low": "#f2f4f6", "on-surface-variant": "#434654", "on-secondary-fixed-variant": "#39485a", "on-primary-fixed-variant": "#0040a2", "on-primary-fixed": "#001848", "outline-variant": "#c3c6d6", "on-surface": "#191c1e", "on-secondary-container": "#556477"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xxl: "48px", "sidebar-width": "260px", sm: "12px", "container-max": "1440px", lg: "24px", base: "8px", md: "16px", xl: "32px", xs: "4px"}, fontFamily: {"headline-lg-mobile": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "code-sm": ["Inter"], "display-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "code-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+<style>
+        .watermark-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8rem;
+            color: rgba(0, 0, 0, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            font-weight: 700;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6d6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden flex h-screen">
+<!-- TopNavBar (Hidden on desktop, shown on mobile if needed, but per prompt, standard split view) -->
+<header class="md:hidden flex justify-between items-center h-16 px-lg w-full sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary">Gestor Documental IPS</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-primary cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">settings</span>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-full py-lg fixed h-screen w-sidebar-width left-0 top-0 bg-primary shadow-lg z-50">
+<!-- Brand/Header -->
+<div class="px-md mb-xl flex flex-col gap-sm">
+<img alt="Organization Logo" class="w-full h-auto object-contain rounded bg-white p-xs" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+<h1 class="font-headline-md text-headline-md text-on-primary">Compliance Hub</h1>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Regulatory Suite</p>
+</div>
+<!-- Navigation Scrollable Area -->
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-sm flex flex-col gap-xs">
+<!-- Items mapped from JSON -->
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-md text-label-md">Creación Documental</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-md text-label-md">Revisión Documental</span>
+</a>
+<!-- ACTIVE TAB: Aprobación Documental -->
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-tertiary-fixed-dim bg-on-primary-fixed-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Aprobación Documental</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Listado Maestro</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-md text-label-md">Control de Cambios</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">file_copy</span>
+<span class="font-label-md text-label-md">Copias Controladas</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">auto_delete</span>
+<span class="font-label-md text-label-md">Documentos Obsoletos</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-label-md text-label-md">Documentos Externos</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Registros</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-md text-label-md">Radiofarmacia / BPER</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Auditoría y Reportes</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-label-md text-label-md">Usuarios y Permisos</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">Alerta y Notificaciones</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Trazabilidad / Bitácora</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="px-md mt-auto pt-lg flex flex-col gap-sm">
+<button class="w-full bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-md text-label-md py-sm rounded-lg hover:bg-opacity-90 transition-colors shadow-sm">
+                New Document
+            </button>
+<div class="border-t border-on-primary-fixed-variant mt-sm pt-sm flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm cursor-pointer text-on-primary-container opacity-80 hover:bg-primary-container hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-[260px] h-full bg-background overflow-hidden">
+<!-- Top App Bar Content (Header) -->
+<header class="h-24 px-xl flex items-center justify-between bg-surface border-b border-outline-variant shadow-sm flex-shrink-0 z-30">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Aprobación y Emisión de Documento: POE-LAB-002</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Procedimiento Operativo Estandarizado - Laboratorio Clínico</p>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs px-md py-sm border border-error text-error rounded-lg font-label-md text-label-md hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">cancel</span>
+                    Rechazar aprobación
+                </button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Aprobar y emitir
+                </button>
+</div>
+</header>
+<!-- Split View Canvas -->
+<div class="flex-1 flex overflow-hidden p-lg gap-lg container mx-auto max-w-container-max">
+<!-- Left Panel: Document Viewer -->
+<section class="flex-[2] bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col relative">
+<!-- Viewer Toolbar -->
+<div class="h-12 bg-surface-container border-b border-outline-variant flex items-center justify-between px-md flex-shrink-0">
+<div class="flex gap-sm items-center">
+<span class="font-label-md text-label-md text-on-surface">Página 1 de 12</span>
+</div>
+<div class="flex gap-sm text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">zoom_out</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">fit_screen</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">print</span></button>
+</div>
+</div>
+<!-- Document Canvas -->
+<div class="flex-1 overflow-y-auto bg-surface-container-low p-xl relative flex justify-center custom-scrollbar">
+<div class="watermark-overlay">Borrador Final</div>
+<!-- Simulated PDF Page -->
+<div class="bg-white w-[800px] min-h-[1131px] shadow-md p-xl flex flex-col gap-lg border border-surface-variant">
+<!-- Clinical Header -->
+<div class="border-b-2 border-primary pb-sm flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Protocolo de Bioseguridad</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cód: POE-LAB-002 | Versión: 04</p>
+</div>
+<div class="text-right">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fecha: 10/10/2023</p>
+<span class="inline-block px-sm py-xs bg-surface-container-high rounded text-on-surface font-code-sm text-code-sm mt-xs">Uso Interno</span>
+</div>
+</div>
+<!-- Simulated Content -->
+<div class="flex flex-col gap-md text-on-surface font-body-md text-body-md mt-md">
+<h4 class="font-bold text-primary">1. Objetivo</h4>
+<p class="text-justify">Establecer los lineamientos técnicos y operativos para garantizar la bioseguridad en el procesamiento de muestras biológicas en el laboratorio clínico central, minimizando los riesgos de exposición ocupacional e infecciones cruzadas, en cumplimiento con la normativa sanitaria vigente (Resolución XXXX).</p>
+<h4 class="font-bold text-primary mt-sm">2. Alcance</h4>
+<p class="text-justify">Aplica a todo el personal asistencial, técnico y administrativo que ingrese, circule o realice actividades dentro de las áreas de pre-analítica, analítica y post-analítica del laboratorio clínico.</p>
+<!-- Data Table Simulation -->
+<div class="mt-md border border-outline-variant rounded overflow-hidden">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low border-b border-outline-variant text-on-surface-variant font-semibold">
+<tr>
+<th class="p-sm">Nivel de Riesgo</th>
+<th class="p-sm">Área</th>
+<th class="p-sm">EPP Requerido</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="p-sm text-error font-medium">Alto</td>
+<td class="p-sm">Microbiología / Virología</td>
+<td class="p-sm">Bata antifluido, mascarilla N95, gafas, doble guante.</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="p-sm text-tertiary font-medium">Medio</td>
+<td class="p-sm">Química / Hematología</td>
+<td class="p-sm">Bata, mascarilla quirúrgica, guantes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Workflow & Signature -->
+<section class="flex-[1] flex flex-col gap-lg overflow-y-auto custom-scrollbar pr-xs">
+<!-- Estado del Flujo Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+                        Estado del Flujo
+                    </h3>
+<div class="flex flex-col gap-md relative">
+<!-- Line connecting steps -->
+<div class="absolute left-[15px] top-4 bottom-8 w-0.5 bg-outline-variant z-0"></div>
+<!-- Step 1: Elaboró -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-lg p-sm border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface">Elaboró</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium">Dr. Juan Díaz</p>
+<p class="font-body-sm text-body-sm text-outline text-xs mt-xs">12 Oct 2023, 09:30 AM</p>
+</div>
+</div>
+<!-- Step 2: Revisó -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1 bg-surface-container rounded-lg p-sm border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface">Revisó</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium">Dra. María González</p>
+<p class="font-body-sm text-body-sm text-outline text-xs mt-xs">15 Oct 2023, 14:15 PM</p>
+</div>
+</div>
+<!-- Step 3: Aprobó (Pending) -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-primary text-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</div>
+<div class="flex-1 bg-primary-fixed rounded-lg p-sm border border-primary-fixed-dim">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-primary-fixed">Aprobó</p>
+<span class="bg-surface text-primary font-code-sm text-[10px] px-2 py-0.5 rounded shadow-sm">Pendiente</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant font-medium">Tú (Comité de Calidad)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Firma Digital Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-md flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary-container">verified_user</span>
+                        Firma Digital
+                    </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">
+                        Para emitir formalmente este documento, requiere ingresar su credencial de seguridad. Esta acción es auditable.
+                    </p>
+<div class="flex flex-col gap-sm mb-md">
+<label class="font-label-md text-label-md text-on-surface" for="pin-input">Contraseña o PIN</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full pl-xl pr-sm py-sm rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-shadow font-code-sm" id="pin-input" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg flex justify-center items-center gap-xs hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">draw</span>
+                        Firmar
+                    </button>
+<p class="font-body-sm text-[12px] text-center text-outline mt-sm flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                        La firma registrará usuario, fecha y hora del sistema.
+                    </p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

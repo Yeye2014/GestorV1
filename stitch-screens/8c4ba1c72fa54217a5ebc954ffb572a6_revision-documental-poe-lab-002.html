@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revisión Documental - Gestor Documental IPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {outline: "#737685", "on-surface": "#191c1e", "inverse-surface": "#2e3132", "on-secondary-fixed-variant": "#39485a", "tertiary-container": "#006476", "surface-container-low": "#f2f4f6", "surface-container-highest": "#e1e2e4", "secondary-container": "#d2e1f7", "on-primary-container": "#c4d2ff", "inverse-on-surface": "#f0f1f3", "on-primary": "#ffffff", "surface-dim": "#d9dadc", "primary-container": "#0052cc", "on-primary-fixed-variant": "#0040a2", tertiary: "#004b58", "on-surface-variant": "#434654", "surface-tint": "#0c56d0", "on-tertiary-container": "#70e2ff", primary: "#003d9b", "surface-bright": "#f8f9fb", "primary-fixed": "#dae2ff", "on-tertiary-fixed": "#001f26", "surface-variant": "#e1e2e4", "tertiary-fixed": "#adecff", "inverse-primary": "#b2c5ff", "surface-container": "#edeef0", "on-error": "#ffffff", "tertiary-fixed-dim": "#5dd6f3", "error-container": "#ffdad6", surface: "#f8f9fb", background: "#f8f9fb", "secondary-fixed": "#d5e4fa", "on-secondary-container": "#556477", "on-tertiary-fixed-variant": "#004e5d", "surface-container-high": "#e7e8ea", secondary: "#516072", "outline-variant": "#c3c6d6", "on-background": "#191c1e", "on-error-container": "#93000a", "on-secondary-fixed": "#0d1c2d", "on-tertiary": "#ffffff", error: "#ba1a1a", "primary-fixed-dim": "#b2c5ff", "secondary-fixed-dim": "#b9c8de", "on-primary-fixed": "#001848", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "amber-600": "#d97706", "amber-100": "#fef3c7", "emerald-600": "#059669", "red-600": "#dc2626"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {xs: "4px", xl: "32px", md: "16px", "sidebar-width": "260px", sm: "12px", "container-max": "1440px", xxl: "48px", lg: "24px", base: "8px"}, fontFamily: {"body-md": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-lg": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "code-sm": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "code-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}]}}}};</script>
+<style>
+        body { background-color: #f8f9fb; }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-background bg-background h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-sidebar-width bg-primary dark:bg-on-primary-fixed shadow-sm z-50">
+<div class="flex flex-col h-full py-md px-sm overflow-y-auto">
+<div class="mb-lg px-sm">
+<img alt="SaludIPS Logo" class="h-10 w-auto mb-xs" src="https://lh3.googleusercontent.com/aida/AP1WRLscrQz0y42tLynE-JsFh1ygZ2xURoT7vMfjZC2AVkcKdgM2XgWLveR3vqvQ6lPWs2RlOT9IlHCmhfz48dvpaw_7cx_OQyRrGXCvD4q6MNbQm2yJ4pXQmtYliRmPIpg3ReW_TgrgNtA7hObP4q8o7gJUGLzQMwJQmn23qlP0lQ118DCV4Dytsrqm-LA3Y9_bQpI5Hxg2Y7rKG_51ikRoS1QcejOBNXHedGH7xFHDj4weJDt9Y0-ePiKCSXWQ"/>
+<div class="text-headline-md font-headline-md font-bold text-white">SaludIPS</div>
+<div class="font-body-sm text-body-sm text-tertiary-fixed dark:text-tertiary-fixed-dim">Gestor Documental</div>
+</div>
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit_document</span>
+<span class="font-label-md text-label-md">Creación Documental</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg bg-tertiary text-tertiary-fixed-dim font-bold border-l-4 border-tertiary-fixed scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+<span class="font-label-md text-label-md">Revisión Documental</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">fact_check</span>
+<span class="font-label-md text-label-md">Aprobación Documental</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">format_list_bulleted</span>
+<span class="font-label-md text-label-md">Listado Maestro</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">published_with_changes</span>
+<span class="font-label-md text-label-md">Control de Cambios</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">file_copy</span>
+<span class="font-label-md text-label-md">Copias Controladas</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">archive</span>
+<span class="font-label-md text-label-md">Documentos Obsoletos</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_shared</span>
+<span class="font-label-md text-label-md">Documentos Externos</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory</span>
+<span class="font-label-md text-label-md">Registros</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">medication</span>
+<span class="font-label-md text-label-md">Radiofarmacia / BPER</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-md text-label-md">Auditoría y Reportes</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-md text-label-md">Usuarios y Permisos</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications_active</span>
+<span class="font-label-md text-label-md">Alerta y Notificaciones</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:opacity-100 hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 scale-98 active:opacity-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-label-md text-label-md">Trazabilidad / Bitácora</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width h-full bg-background relative">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-260px)] h-xxl z-40 border-b border-outline-variant dark:border-outline bg-surface/90 backdrop-blur-md flex justify-between items-center px-xl">
+<div class="flex items-center gap-lg">
+<span class="text-headline-md font-headline-md text-on-surface dark:text-on-surface">Gestor Documental IPS</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all active:scale-95 flex items-center gap-xs">
+<span class="material-symbols-outlined">add</span>
+                    Nuevo documento
+                </button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high px-md py-sm rounded-lg transition-all active:scale-95 flex items-center gap-xs">
+<span class="material-symbols-outlined">summarize</span>
+                    Generar Reporte Auditoría
+                </button>
+<div class="flex items-center gap-sm ml-sm pl-sm border-l border-outline-variant">
+<button class="text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-md ml-xs cursor-pointer active:scale-95">
+                        AR
+                    </div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 overflow-y-auto mt-xxl pt-lg px-xl pb-xxl flex flex-col max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-sm">
+                        Revisión de Documento: POE-LAB-002
+                        <span class="bg-amber-100 text-amber-600 border border-amber-600 font-label-md text-xs px-sm py-xs rounded-full inline-flex items-center gap-xs ml-sm mt-1">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                            En Revisión
+                        </span>
+</h1>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg flex-1 min-h-[600px]">
+<!-- Left Column: Document Viewer -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col overflow-hidden h-full">
+<div class="bg-surface-container-low border-b border-outline-variant px-md py-sm flex justify-between items-center">
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined">description</span>
+                            Procedimiento Operativo Estándar - Laboratorio
+                        </div>
+<button class="font-label-md text-label-md text-primary bg-primary-fixed hover:bg-primary-fixed-dim px-md py-xs rounded-lg transition-colors active:scale-95 flex items-center gap-xs border border-primary/20">
+<span class="material-symbols-outlined text-[18px]">compare</span>
+                            Comparar con versión anterior
+                        </button>
+</div>
+<div class="flex-1 p-xl overflow-y-auto bg-surface-dim relative">
+<!-- Mock PDF Page -->
+<div class="bg-white shadow-sm border border-outline-variant mx-auto max-w-[800px] min-h-[1056px] p-xl font-body-sm text-body-sm text-on-surface">
+<h2 class="text-center font-headline-md text-headline-md mb-xl border-b border-outline-variant pb-md">PROCEDIMIENTO OPERATIVO ESTÁNDAR: CONTROL DE CALIDAD EN LABORATORIO CLÍNICO</h2>
+<h3 class="font-label-md text-label-md mb-xs mt-lg">1. OBJETIVO</h3>
+<p class="mb-md text-on-surface-variant">Establecer los lineamientos y sistemática para asegurar la calidad de los resultados emitidos por el laboratorio clínico de la Institución Prestadora de Salud, mediante el control de calidad interno y externo.</p>
+<h3 class="font-label-md text-label-md mb-xs mt-lg">2. ALCANCE</h3>
+<p class="mb-md text-on-surface-variant">Aplica a todas las áreas de procesamiento de muestras biológicas del laboratorio clínico: Hematología, Química Clínica, Inmunología, Microbiología y Uroanálisis.</p>
+<div class="bg-amber-100/50 border-l-4 border-amber-600 p-sm my-md">
+<span class="font-label-md text-amber-600 text-xs uppercase mb-1 block">Modificación Reciente (V.02)</span>
+<p class="text-on-surface-variant">Se incluye explícitamente el área de Microbiología en el alcance, conforme a las observaciones de la última auditoría interna.</p>
+</div>
+<h3 class="font-label-md text-label-md mb-xs mt-lg">3. RESPONSABILIDADES</h3>
+<ul class="list-disc pl-xl mb-md text-on-surface-variant space-y-1">
+<li><strong>Coordinador de Laboratorio:</strong> Supervisar el cumplimiento general del presente procedimiento.</li>
+<li><strong>Bacteriólogo de Turno:</strong> Procesar controles de calidad, registrar resultados e informar desviaciones inmediatamente.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Panels -->
+<div class="lg:col-span-4 flex flex-col gap-lg h-full overflow-y-auto">
+<!-- Metadata Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">info</span>
+                            Información y Metadatos
+                        </h3>
+<div class="space-y-sm">
+<div class="flex justify-between items-start border-b border-outline-variant/50 pb-sm">
+<span class="text-on-surface-variant font-label-md text-xs">Versión Propuesta</span>
+<span class="font-label-md text-on-surface">v.02</span>
+</div>
+<div class="flex justify-between items-start border-b border-outline-variant/50 pb-sm">
+<span class="text-on-surface-variant font-label-md text-xs">Autor</span>
+<span class="font-body-sm text-on-surface">Dra. María González</span>
+</div>
+<div class="flex justify-between items-start border-b border-outline-variant/50 pb-sm">
+<span class="text-on-surface-variant font-label-md text-xs">Fecha Solicitud</span>
+<span class="font-body-sm text-on-surface">15 Oct 2023</span>
+</div>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface mt-lg mb-sm">Requisitos Asociados</h4>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="bg-surface-container-high text-on-surface px-sm py-xs rounded font-code-sm border border-outline-variant">ISO 9001:2015</span>
+<span class="bg-surface-container-high text-on-surface px-sm py-xs rounded font-code-sm border border-outline-variant">Res 3100 de 2019</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface mt-md mb-sm">Historial Breve</h4>
+<div class="relative pl-md border-l-2 border-outline-variant/30 space-y-md">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2 h-2 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<p class="font-label-md text-xs text-on-surface">Enviado a Revisión</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">15 Oct - Dra. María González</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2 h-2 rounded-full bg-outline ring-4 ring-surface-container-lowest"></div>
+<p class="font-label-md text-xs text-on-surface">Borrador Creado</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">10 Oct - Dra. María González</p>
+</div>
+</div>
+</div>
+<!-- Comments Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex-1 flex flex-col">
+<div class="p-md border-b border-outline-variant">
+<h3 class="font-headline-md text-[18px] text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">forum</span>
+                                Comentarios y Observaciones
+                            </h3>
+</div>
+<div class="flex-1 p-md overflow-y-auto space-y-md bg-surface-bright">
+<!-- Comment 1 -->
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-xs shrink-0">
+                                    CM
+                                </div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg rounded-tl-none p-sm flex-1">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-xs text-on-surface">Carlos Mendoza (Calidad)</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Hoy 09:30 AM</span>
+</div>
+<p class="font-body-sm text-sm text-on-surface-variant">Favor verificar que la actualización del Anexo B esté referenciada en la sección 4.</p>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-xs shrink-0">
+                                    MG
+                                </div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg rounded-tl-none p-sm flex-1">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-xs text-on-surface">María González (Autor)</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Hoy 10:15 AM</span>
+</div>
+<p class="font-body-sm text-sm text-on-surface-variant">Revisado, el Anexo B no sufre modificaciones en esta versión.</p>
+</div>
+</div>
+</div>
+<div class="p-md border-t border-outline-variant bg-surface-container-lowest">
+<textarea class="w-full border-outline-variant rounded-lg bg-surface font-body-sm text-on-surface focus:ring-primary focus:border-primary resize-none mb-sm p-sm" placeholder="Agregar nuevo comentario..." rows="3"></textarea>
+<div class="flex justify-end">
+<button class="font-label-md text-label-md text-primary hover:bg-primary-fixed px-md py-sm rounded-lg transition-colors active:scale-95 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                                    Comentar
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-lg pt-md border-t border-outline-variant flex justify-end gap-md">
+<button class="font-label-md text-label-md text-red-600 border border-red-600 hover:bg-red-50 px-lg py-sm rounded-lg transition-colors active:scale-95 flex items-center gap-xs">
+<span class="material-symbols-outlined">assignment_return</span>
+                    Devolver con observaciones
+                </button>
+<button class="font-label-md text-label-md bg-primary text-on-primary hover:bg-on-primary-fixed-variant px-lg py-sm rounded-lg transition-colors active:scale-95 flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined">check_circle</span>
+                    Aprobar revisión
+                </button>
+</div>
+</main>
+</div>
+</body></html>
